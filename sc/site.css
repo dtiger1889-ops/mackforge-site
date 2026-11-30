@@ -1,0 +1,10 @@
+/* The site copy's share menu, at the foot of the map's menu: the button reads like the panel's other headings, and its
+   list opens below it in the panel (nothing above it moves). */
+#panel .share { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 4px; }
+#panel .share #share-btn { display: block; width: 100%; min-height: 40px; padding: 4px 0; border: 0; background: none; text-align: left;
+  font: inherit; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); cursor: pointer; }
+#panel .share #share-btn[aria-expanded="true"] { color: var(--text); }
+#panel #share-menu { margin: 0 0 4px; }
+#panel #share-menu a, #panel #share-menu button { display: block; width: 100%; padding: 8px 0; border: 0; background: none; color: var(--text);
+  text-align: left; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+#panel #share-menu[hidden], #panel #share-menu [hidden] { display: none; }

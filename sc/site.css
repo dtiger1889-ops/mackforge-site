@@ -1,14 +1,27 @@
-/* The site copy: mackforge.dev's header (site-nav.css) sits at the top, and the map with everything drawn over it starts
-   under it. site-nav.js keeps --site-top at the header's height; lookup.js keeps --bar-bottom at the search line's
-   bottom, measured from the top of the screen. */
+/* The site copy: the map keeps the whole screen. mackforge.dev's header (site-nav.css) starts folded away; the
+   "mackforge" button (#site-nav-btn, top right) opens it over the top of the page and closes it again, so the map, the
+   search bar and the zoom buttons never move or change size. site-nav.js keeps --site-top at the header's height even
+   while it is folded (it is hidden, not removed), and the button sits just under that line, so the open header never
+   covers it; lookup.js keeps --bar-bottom at the search line's bottom, measured from the top of the screen. */
 body { background: #0d1117; }
-#map, #error { top: var(--site-top, 0px); }
-#panel { top: calc(var(--site-top, 0px) + 8px); max-height: calc(100vh - var(--site-top, 0px) - 16px); }
+body .mf-band { position: fixed; top: 0; left: 0; right: 0; visibility: hidden; }
+html.site-nav-open body .mf-band { visibility: visible; }
+/* the open header covers the "What if hospitals closed?" button; hidden, not removed, so nothing beside it moves */
+html.site-nav-open #whatif-btn { visibility: hidden; }
+#site-nav-btn { position: fixed; right: 10px; top: calc(var(--site-top, 0px) + 10px); z-index: 21; box-sizing: border-box;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 16px; border: 1px solid #0d1117;
+  border-radius: 22px; background: #f5e9d7; color: #0d1117; font: 400 17px/1 var(--font-display); letter-spacing: .01em;
+  text-transform: uppercase; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#site-nav-btn[hidden] { display: none; }
+#site-nav-btn:hover { background: #ead9bf; }
+#site-nav-btn .dot { color: #e8862e; }
+#site-nav-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; transition: transform 150ms; }
+#site-nav-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { #site-nav-btn svg { transition: none; } }
 @media (max-width: 767px) {
-  /* the zoom buttons sit inside the map, so their offset is counted from the map's top, not the screen's */
-  .maplibregl-ctrl-top-right { top: calc(var(--bar-bottom, 110px) - var(--site-top, 0px)); }
-}
-@media (min-width: 768px) {
-  #panel { top: calc(var(--site-top, 0px) + 10px); max-height: calc(100vh - var(--site-top, 0px) - 20px); }
-  #whatif-btn { top: calc(var(--site-top, 0px) + 10px); }
+  /* on a phone the button stays under the search bar, and the zoom buttons sit under the button */
+  #site-nav-btn { top: max(calc(var(--site-top, 0px) + 10px), var(--bar-bottom, 110px)); }
+  .maplibregl-ctrl-top-right { top: calc(max(calc(var(--site-top, 0px) + 10px), var(--bar-bottom, 110px)) + 44px); }
+  /* the open menu has the screen */
+  body.menu-open #site-nav-btn { display: none; }
 }

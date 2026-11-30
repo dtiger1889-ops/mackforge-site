@@ -222,9 +222,12 @@ window.HM_CARDS = ['hospital'];
     src.appendChild(ul);
 
     const out = $('outbound');
-    out.appendChild(el('p', 'out-title', 'More detailed maps'));
     const ol = el('ul', 'out-list');
     if (P.links.sankey) {
+      // the same chart, one tap from the map's first screen (next to "What if hospitals closed?")
+      const cl = $('chart-link');
+      cl.href = P.links.sankey.replace(/\/$/, '') + '/';
+      cl.hidden = false;
       // the funding chart is a view of this map on the same site
       const li = el('li');
       li.appendChild(P.link('South Carolina hospital funding: where each hospital’s money comes from',

@@ -1,10 +1,14 @@
-/* The site copy's share menu, at the foot of the map's menu: the button reads like the panel's other headings, and its
-   list opens below it in the panel (nothing above it moves). */
-#panel .share { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 4px; }
-#panel .share #share-btn { display: block; width: 100%; min-height: 40px; padding: 4px 0; border: 0; background: none; text-align: left;
-  font: inherit; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); cursor: pointer; }
-#panel .share #share-btn[aria-expanded="true"] { color: var(--text); }
-#panel #share-menu { margin: 0 0 4px; }
-#panel #share-menu a, #panel #share-menu button { display: block; width: 100%; padding: 8px 0; border: 0; background: none; color: var(--text);
-  text-align: left; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
-#panel #share-menu[hidden], #panel #share-menu [hidden] { display: none; }
+/* The site copy: mackforge.dev's header (site-nav.css) sits at the top, and the map with everything drawn over it starts
+   under it. site-nav.js keeps --site-top at the header's height; lookup.js keeps --bar-bottom at the search line's
+   bottom, measured from the top of the screen. */
+body { background: #0d1117; }
+#map, #error { top: var(--site-top, 0px); }
+#panel { top: calc(var(--site-top, 0px) + 8px); max-height: calc(100vh - var(--site-top, 0px) - 16px); }
+@media (max-width: 767px) {
+  /* the zoom buttons sit inside the map, so their offset is counted from the map's top, not the screen's */
+  .maplibregl-ctrl-top-right { top: calc(var(--bar-bottom, 110px) - var(--site-top, 0px)); }
+}
+@media (min-width: 768px) {
+  #panel { top: calc(var(--site-top, 0px) + 10px); max-height: calc(100vh - var(--site-top, 0px) - 20px); }
+  #whatif-btn { top: calc(var(--site-top, 0px) + 10px); }
+}

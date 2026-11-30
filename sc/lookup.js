@@ -78,10 +78,12 @@
   };
   P.setMenu = setMenu;
   $('menu-btn').addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
-  // the zoom buttons sit just under the search line, whatever its height
+  // the zoom buttons sit just under the search line, whatever its height or how far down the page it starts (the site
+  // copy's header above it fires a resize when its height changes)
   const barBottom = () => document.documentElement.style.setProperty('--bar-bottom',
     Math.round($('search').getBoundingClientRect().bottom + 10) + 'px');
   if (window.ResizeObserver) new ResizeObserver(barBottom).observe($('search'));
+  addEventListener('resize', barBottom);
   barBottom();
 
   // ---- the card sheet: one at a time; Close, Escape and the browser's Back close it ----

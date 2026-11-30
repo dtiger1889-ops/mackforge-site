@@ -47,7 +47,8 @@ h1 { font: 400 var(--type-title)/1.05 var(--font-display, Impact, sans-serif); t
   line-height: 1.2; border: 0; border-radius: var(--radius); background: var(--text); color: var(--panel); text-decoration: none;
   box-shadow: 0 2px 0 rgba(0, 0, 0, .35); cursor: pointer; }
 .map-btn::after { content: "\2192"; font-size: 1.15em; line-height: 1; }
-.map-btn:hover { background: var(--accent); color: #fff; }
+/* hover keeps the button's own colours (white on the dark theme's orange accent was 2.7:1) and lifts it instead */
+.map-btn:hover { color: var(--panel); text-decoration: underline; text-underline-offset: 3px; box-shadow: 0 3px 0 rgba(0, 0, 0, .45); }
 .map-btn:active { transform: translateY(2px); box-shadow: none; }
 .notice { margin: 0 0 var(--space-m); max-width: var(--measure); color: var(--notice-text); background: var(--notice-background); }
 .notice[hidden] { display: none; }

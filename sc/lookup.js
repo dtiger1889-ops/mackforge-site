@@ -264,14 +264,18 @@
   const MARGIN = 24;
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   P.moveMs = () => (still() ? 0 : MOVE_MS);
+  // The camera counts from the map's own box, which starts under the site's navbar on the site copy (top 0 on the bare page).
+  const mapBox = () => { const r = $('map').getBoundingClientRect(); return { top: r.top, h: r.height }; };
   const insets = () => {
     const phone = innerWidth < 768;
     const panel = $('panel').getBoundingClientRect();
     const card = $('card');
     if (!phone) return { top: 0, bottom: 0, left: Math.round(panel.right), right: 0 };
+    const box = mapBox();
     // the sheet's settled height, not its height mid-slide: the camera padding follows the card's peek or full height
-    const pad = { top: Math.round(panel.bottom), bottom: card.hidden ? 0 : (sheet.h || card.offsetHeight), left: 0, right: 0 };
-    if (pad.top + pad.bottom > innerHeight - 120) pad.top = 0;
+    const pad = { top: Math.max(0, Math.round(panel.bottom - box.top)), bottom: card.hidden ? 0 : (sheet.h || card.offsetHeight),
+      left: 0, right: 0 };
+    if (pad.top + pad.bottom > box.h - 120) pad.top = 0;
     return pad;
   };
   // Change the covered area without moving anything on screen: keep the spot under the new padded center.
@@ -281,7 +285,7 @@
     const pad = insets();
     const old = map.getPadding();
     if (['top', 'bottom', 'left', 'right'].every((k) => Math.round(old[k] || 0) === pad[k])) return;
-    const cx = (pad.left + innerWidth - pad.right) / 2, cy = (pad.top + innerHeight - pad.bottom) / 2;
+    const cx = (pad.left + innerWidth - pad.right) / 2, cy = (pad.top + mapBox().h - pad.bottom) / 2;
     map.jumpTo({ center: map.unproject([cx, cy]), padding: pad });
   };
   // A point is not a dot: the address pin stands PIN_H px above its spot, a hospital's name hangs LABEL_H px below
@@ -294,7 +298,7 @@
   const inView = (pt) => {
     const map = window.scMap, pad = insets(), p = map.project(pt), r = room();
     return p.x >= pad.left + r.left && p.x <= innerWidth - pad.right - r.right &&
-      p.y >= pad.top + r.top && p.y <= innerHeight - pad.bottom - r.bottom;
+      p.y >= pad.top + r.top && p.y <= mapBox().h - pad.bottom - r.bottom;
   };
   P.inView = inView;
   // Bring points into the uncovered part of the map. 'keep': one point, same zoom, and only if it is hidden.

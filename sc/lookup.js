@@ -69,7 +69,9 @@
   const status = (text) => { $('status').textContent = text || ''; };
   P.status = status;
 
-  // ---- the top bar's Menu button: the layers, the hospital list and the sources, on a phone ----
+  // ---- the search card's Layers button: the layers, the hospital list and the sources, on a phone (ZoLa's phone map opens
+  // its layer panel from a button named "Edit Map Layers"; data.census.gov's map toolbar has a "Layer" button; the word
+  // "Menu" is left to the site's own bar) ----
   const phone = () => innerWidth < 768;
   const setMenu = (open) => {
     document.body.classList.toggle('menu-open', open);

@@ -7,7 +7,7 @@ a { color: var(--text); text-underline-offset: 3px; }
 a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 #map { position: absolute; inset: 0; }
-/* on a phone the panel is a compact top bar: the search line, with the other panels behind one Menu button */
+/* on a phone the panel is a compact top bar: the search line, with the other panels behind one Layers button */
 #panel { position: absolute; top: 8px; left: 8px; right: 8px; max-height: calc(100vh - 16px);
   overflow-y: auto; box-sizing: border-box; background: var(--panel); padding: 8px 10px; border-radius: var(--radius);
   border: 1px solid var(--line); z-index: 2; }
@@ -177,9 +177,11 @@ a.action { display: inline-block; margin: 4px 0; font-weight: 600; color: var(--
 /* the map's two ways on, floating on the map just under the top bar, opposite the zoom buttons (lookup.js keeps
    --bar-bottom up to date), so the top bar keeps its height (no jump when a card opens) and an open card keeps the map
    70% of a phone screen: "What if hospitals closed?" (filled, like the Search button, so it reads as a button) and the
-   funding chart (outlined, like the Menu button). Both 44 px tall, a phone's tap size. Stacked on a phone, side by
+   funding chart (outlined, like the Layers button). Both 44 px tall, a phone's tap size. Stacked on a phone, side by
    side on a wide screen. */
-#map-actions { position: absolute; left: 8px; top: var(--bar-bottom, 110px); z-index: 2; display: flex; flex-direction: column;
+#map-actions { position: absolute; left: 8px; right: 56px; /* 56px: the zoom buttons' column (29px wide, 10px in) and a gap, so the
+   buttons wrap onto a second line instead of running under the zoom buttons */
+  top: var(--bar-bottom, 110px); z-index: 2; display: flex; flex-direction: column;
   align-items: flex-start; gap: 6px; pointer-events: none; }
 #whatif-btn, #chart-link { pointer-events: auto; box-sizing: border-box; display: inline-flex; align-items: center;
   min-height: 44px; padding: 10px 14px; font: inherit; font-weight: 600; line-height: 22px; border-radius: var(--radius);
@@ -192,7 +194,7 @@ a.action { display: inline-block; margin: 4px 0; font-weight: 600; color: var(--
 /* while a what-if is on its card and the banner take over; on a phone an open card or the menu has the screen */
 body.closure-on #whatif-btn { display: none; }
 @media (max-width: 767px) { body.card-open #map-actions, body.menu-open #map-actions { display: none; } }
-@media (min-width: 768px) { #map-actions { left: 392px; top: 10px; flex-direction: row; } }
+@media (min-width: 768px) { #map-actions { left: 392px; top: 10px; flex-direction: row; flex-wrap: wrap; } }
 /* the what-if cards: scenario buttons, stop buttons and the checklists reuse .list-item, .chip and .blk */
 .wi .list-item { display: block; width: 100%; padding: 6px 2px; line-height: 1.3; }
 /* a scenario's first sentence, two lines at most here: the whole of it is on the scenario's own card */

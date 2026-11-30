@@ -40,8 +40,12 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 var(--space-m) var(--space-
 .top { padding: var(--space-l) 0 var(--space-l); border-bottom: 1px solid var(--line); margin-bottom: var(--space-m); }
 h1 { font: 400 var(--type-title)/1.05 var(--font-display, Impact, sans-serif); text-transform: uppercase; letter-spacing: .01em;
   margin: 0 0 var(--space-l); text-wrap: balance; }
-/* the plain link to the hospital map, under the title */
-.crosslink { margin: calc(var(--space-s) - var(--space-l)) 0 var(--space-m); max-width: var(--measure); font-weight: 600; }
+/* the way back to the hospital map, under the headline: an outlined button like the map's own "Hospital funding
+   chart" button (map.css #chart-link), 44 px tall, so it reads as a button and not a subheading */
+.crosslink { margin: var(--space-m) 0 0; max-width: var(--measure); }
+.map-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; font-weight: 600; line-height: 1.35;
+  border: 1px solid var(--text); border-radius: var(--radius); background: var(--panel); color: var(--text); text-decoration: none; }
+.map-btn:hover { background: var(--text); color: var(--panel); }
 .notice { margin: 0 0 var(--space-m); max-width: var(--measure); color: var(--notice-text); background: var(--notice-background); }
 .notice[hidden] { display: none; }
 .notice-title { font-size: var(--type-label); font-weight: 600; text-transform: uppercase; letter-spacing: .1em;
@@ -178,12 +182,13 @@ html.phone .notice p, html.phone .headline { font-size: var(--type-body); }
      column. The notice box shares the page colour, so it dissolves into the grid unseen. A chart with no notice keeps
      the plain one-column header (the grid applies only while the notice is shown). */
   .top:has(> .notice:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); column-gap: var(--space-xl); align-items: start; }
-  .top h1, .top .crosslink { grid-column: 1 / -1; }
-  .top .crosslink { grid-row: 2; }
+  .top h1 { grid-column: 1 / -1; }
+  .top:has(> .notice:not([hidden])) .crosslink { grid-column: 2; grid-row: 5; margin: 0; padding: var(--space-m) 0 0 var(--space-l);
+    border-left: 1px solid var(--line); }
   .top .notice:not([hidden]) { display: contents; }
   .top .notice-title { grid-column: 1; grid-row: 3; }
   .top .notice p:not(.notice-title) { grid-column: 1; grid-row: 4 / span 3; max-width: var(--measure); }
   .top:has(> .notice:not([hidden])) .headline { grid-column: 2; grid-row: 3 / span 2; max-width: none; padding-left: var(--space-l); border-left: 1px solid var(--line); }
-  .top .notice ul { grid-column: 2; grid-row: 5; flex-direction: column; margin: 0; padding-top: var(--space-m); padding-left: var(--space-l); border-left: 1px solid var(--line); }
+  .top .notice ul { grid-column: 2; grid-row: 6; flex-direction: column; margin: 0; padding-top: var(--space-m); padding-left: var(--space-l); border-left: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

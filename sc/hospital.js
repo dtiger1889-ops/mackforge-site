@@ -1,6 +1,6 @@
 // Hospital card, designation explainers, the hospital list and the sources panel. Its "What if this hospital closed?"
 // button opens the what-if for that one door (whatif.js).
-// The card names this file draws, read by check_layers.py:
+// The card names this file draws:
 window.HM_CARDS = ['hospital'];
 (function () {
   const P = window.HMpage;
@@ -83,7 +83,7 @@ window.HM_CARDS = ['hospital'];
       btn.addEventListener('click', () => P.whatifHospital(h));
       b1.appendChild(btn);
     }
-    // its trauma center level, from the state's published list (feeds/trauma.py), in the same block: the card keeps
+    // its trauma center level, from the state's published list, in the same block: the card keeps
     // at most six blocks
     const tl = HM.traumaLines(h, P.explainers.trauma);
     if (tl.length) {

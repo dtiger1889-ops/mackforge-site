@@ -1,11 +1,11 @@
-// The hospital map's rules as plain functions: no page, no network. Tested by tests/js/test_logic.mjs.
+// The hospital map's rules as plain functions: no page, no network.
 (function () {
   const HM = {};
   const STATES = { NC: 'North Carolina', GA: 'Georgia' };
   const BANDS = ['under 10 minutes', '10 to 20 minutes', '20 to 30 minutes', '30 to 45 minutes', 'over 45 minutes'];
   const NOTRAFFIC = 'by car, without traffic';
   HM.NOTRAFFIC = NOTRAFFIC;
-  // where the minutes come from (feeds/access.py build: door times from feeds/pull_door_times.py)
+  // where the minutes come from
   const DRIVE_SRC = 'drive times: car routes to each emergency room’s door on OpenStreetMap roads (routing.openstreetmap.de), 2026';
   HM.DRIVE_SRC = DRIVE_SRC;
   HM.DRIVE_URL = 'https://routing.openstreetmap.de/about.html';
@@ -250,7 +250,7 @@
 
   const props = (t) => (t && t.properties ? t.properties : t);
 
-  // Reliance and closure numbers for one hospital, the same rules as feeds/hospitals.py reliance().
+  // Reliance and closure numbers for one hospital, the same rules the data build uses.
   HM.closure = (tracts, id) => {
     const mine = tracts.map(props).filter((t) => t.n1 === id);
     const people = mine.reduce((s, t) => s + t.pop, 0);
@@ -338,7 +338,7 @@
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
   // A South Carolina emergency room's trauma level in plain words: trauma_level / trauma_pediatric come from the
-  // state's published trauma center list (feeds/trauma.py); ex is config/explainers.json "trauma". A hospital the
+  // state's published trauma center list; ex is config/explainers.json "trauma". A hospital the
   // list does not name is an emergency room that is not a designated trauma center. No ex, or not an ER: no lines.
   HM.traumaLines = (h, ex) => {
     if (!ex || !h || h.er === false) return [];
@@ -374,7 +374,7 @@
     not_lost_two_years: 'Did not lose money overall two years running.',
     one_year_only: 'Only one year of its cost report is on file (year ending ' + h.fy_end + '), so two years cannot be compared.',
     no_report: 'No cost report on file.',
-    // a campus with no Medicare number of its own (feeds/er_campuses.py): its money is in its owner's report
+    // a campus with no Medicare number of its own: its money is in its owner's report
     shared_number: 'Its money and beds are reported to Medicare together with another hospital run by ' +
       (h.licensee || 'the same owner') + ', so they are not shown here.'
   })[h.money] || '';

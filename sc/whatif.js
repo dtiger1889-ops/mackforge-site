@@ -1,7 +1,7 @@
 // "What if hospitals closed?": the way-in button, the scenario list, a scenario's card, the pick list, the single
 // hospital view and the map while a what-if is on. The rules are logic.js
 // HM.whatIf and friends; the scenarios are data/scenarios.json (a new bill is a data entry, no code here).
-// The card names this file draws, read by check_layers.py:
+// The card names this file draws:
 window.HM_CARDS = (window.HM_CARDS || []).concat(['whatif']);
 (function () {
   const P = window.HMpage;

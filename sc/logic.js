@@ -461,15 +461,18 @@
       const gs = groups[to];
       const n = gs.reduce((s, g) => s + tracts[g].pop, 0);
       const row = { to, people: n, added_min: n ? Math.round(10 * gs.reduce((s, g) => s + tracts[g].pop * (changed[g].min - changed[g].was_min), 0) / n) / 10 : null };
-      if (n && gs.every((g) => tracts[g].lon != null)) {
+      // only neighborhoods with a known inside point can start a line: a population center can fall outside its own
+      // outline, so with no inside point (tract_inside.json missing) the line is left off; the card still lists it
+      const starts = gs.filter((g) => tracts[g].in_lon != null);
+      if (n && starts.length && gs.every((g) => tracts[g].lon != null)) {
         // the line starts inside the group: at the inside point (tract_inside.json, merged as in_lon/in_lat) of its
         // member neighborhood nearest the group's people-weighted middle. A middle alone can fall between
         // neighborhoods that sit apart, and a tract's population center can fall outside its own outline.
         const mlon = gs.reduce((s, g) => s + tracts[g].lon * tracts[g].pop, 0) / n;
         const mlat = gs.reduce((s, g) => s + tracts[g].lat * tracts[g].pop, 0) / n;
         const k = Math.cos(mlat * Math.PI / 180);
-        const ptOf = (g) => (tracts[g].in_lon != null ? [tracts[g].in_lon, tracts[g].in_lat] : [tracts[g].lon, tracts[g].lat]);
-        const at = gs.reduce((b, g) => {
+        const ptOf = (g) => [tracts[g].in_lon, tracts[g].in_lat];
+        const at = starts.reduce((b, g) => {
           const [x, y] = ptOf(g);
           const d = ((x - mlon) * k) ** 2 + (y - mlat) ** 2;
           return d < b.d || (d === b.d && g < b.g) ? { g, d } : b;

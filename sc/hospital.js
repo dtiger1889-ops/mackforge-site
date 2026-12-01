@@ -17,8 +17,6 @@ window.HM_CARDS = ['hospital'];
     'Stand-alone emergency rooms are not shown. Hospitals across the state line count for drive times. ' +
     'The shading is the drive from each place to its nearest emergency room, traced along the roads in ' +
     '3-minute steps: green is close, dark red is far.';
-  // shown in the what-if's result lines under the andrews_quote switch (whatif.js)
-  P.QUOTE = '“Insurance premiums will go up. Rural hospitals will close.” Dr. Andrews, Fox News Special Report, 2026-11-05.';
 
   // Designation chips: each a button that opens its one-sentence explainer in place.
   P.chips = (h) => {
@@ -50,7 +48,7 @@ window.HM_CARDS = ['hospital'];
       const note = el('div', 'reh-note');
       note.appendChild(el('p', null, r.title + ': ' + r.text));
       const s = P.src(r.source_name.split(';')[0], r.source_url);
-      s.append('; ', P.link('SC Act 181 of 2026', r.source_url_2));
+      s.append('; ', P.link(r.source_label_2, r.source_url_2));
       note.appendChild(s);
       wrap.appendChild(note);
     }
@@ -210,7 +208,7 @@ window.HM_CARDS = ['hospital'];
     const r = P.explainers.reh;
     src.appendChild(el('p', null, r.title + ': ' + r.text));
     const rs = P.src(r.source_name.split(';')[0], r.source_url);
-    rs.append('; ', P.link('SC Act 181 of 2026', r.source_url_2));
+    rs.append('; ', P.link(r.source_label_2, r.source_url_2));
     src.appendChild(rs);
     const ul = el('ul', 'source-list');
     P.sources.forEach((s) => {
@@ -230,8 +228,7 @@ window.HM_CARDS = ['hospital'];
       cl.hidden = false;
       // the funding chart is a view of this map on the same site
       const li = el('li');
-      li.appendChild(P.link('South Carolina hospital funding: where each hospital’s money comes from',
-        P.links.sankey.replace(/\/$/, '') + '/'));
+      li.appendChild(P.link(P.links.sankey_label, P.links.sankey.replace(/\/$/, '') + '/'));
       ol.appendChild(li);
     }
     P.links.outbound.forEach((o) => {

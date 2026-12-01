@@ -207,7 +207,7 @@ window.HM_CARDS = (window.HM_CARDS || []).concat(['whatif']);
     const ps = lines.map((t, i) => at.appendChild(el('p', i === 0 ? 'lead' : (i === 1 ? 'wi-second' : null), t)));
     // the opening height ends at the last number line (the cannot-say line, when there is one, is one drag away)
     if (sum && !sum.hidden) ps[Math.max(0, lines.length - (r.out_people > 0 ? 2 : 1))].classList.add('peek-end');
-    if (P.view.andrews_quote && P.QUOTE) box.appendChild(el('p', 'quote', P.QUOTE));
+    if (P.view.show_quote && P.QUOTE) box.appendChild(el('p', 'quote', P.QUOTE));
     const rows = r.dest.map((d, rank) => { const h = door(d.to) || { name: d.to, city: '' };
       return { to_name: h.name, to_city: h.city, people: d.people, added_min: d.added_min, rank }; });
     if (rows.length) {

@@ -1,6 +1,5 @@
 /* The site copy: mackforge.dev's header (site-nav.css) as one slim bar across the top that is always there, the way
-   openstreetmap.org and zola.planning.nyc.gov carry their site's header over a full-screen map
-   (research/map-site-header-prior-art-2026-11-30.md, section D): 55px tall, the wordmark at left. Wider than 767px (the
+   openstreetmap.org and zola.planning.nyc.gov carry their site's header over a full-screen map: 55px tall, the wordmark at left. Wider than 767px (the
    width where openstreetmap.org's Bootstrap navbar folds) the site's links sit in the bar at right; narrower, they fold
    behind a "Menu" button at the right end of the bar (as on ZoLa), which opens them in a list under the bar and closes
    them again. The open list is part of the bar, so it pushes the map and everything drawn over it down. The map starts

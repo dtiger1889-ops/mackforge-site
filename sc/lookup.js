@@ -5,7 +5,7 @@
   const $ = (id) => document.getElementById(id);
   const GEO = 'https://geocoding.geo.census.gov/geocoder/geographies/';
   const GEO_TAIL = '&benchmark=Public_AR_Current&vintage=Current_Current&layers=all&format=jsonp&callback=';
-  const VIEW_DEFAULTS = { time_display: 'bands', whatif: false, tap_lookup: 'nearest_center', andrews_quote: false };
+  const VIEW_DEFAULTS = { time_display: 'bands', whatif: false, tap_lookup: 'nearest_center', show_quote: false };
   const SENATOR = 'A congressional office (your U.S. representative’s or either of your two U.S. senators’) can help when you are stuck with a federal agency: Social Security and Medicare ' +
     'benefits, veterans’ benefits, passports and visas, immigration cases, the IRS. Staff can ask the agency to look at your ' +
     'case and help move it along. They cannot make an agency speed up or decide in your favor, give legal advice, or step ' +
@@ -30,9 +30,12 @@
     getJ('data/tracts.geojson'), getJ('data/hospitals.geojson'), getJ('data/border_hospitals.geojson'),
     getJ('config/hospital_view.json').catch(() => ({})), getJ('config/explainers.json'), getJ('config/links.json'),
     getJ('data/sources.json'), getJ('data/places.json').catch(() => null),
-    getJ('config/representatives.json').catch(() => null), getJ('data/tract_inside.json').catch(() => ({}))
-  ]).then(([tracts, hosp, border, view, explainers, links, sources, places, reps, inside]) => {
+    getJ('config/representatives.json').catch(() => null), getJ('data/tract_inside.json').catch(() => ({})),
+    getJ('config/quote.json').catch(() => null)
+  ]).then(([tracts, hosp, border, view, explainers, links, sources, places, reps, inside, quote]) => {
     P.places = places;
+    // config/quote.json {text}, optional: one attributed sentence shown in the what-if's result under the show_quote switch
+    P.QUOTE = quote && quote.text;
     P.reps = reps;
     // lon/lat: the tract's population center; in_lon/in_lat: a point inside its outline (data/tract_inside.json)
     P.tractList = tracts.features.map((f) => { const ip = inside[f.properties.geoid];
@@ -456,7 +459,7 @@
   });
   const MESSAGES = {
     no_match: 'We could not find that address. Check the street and city, or tap the map where you live.',
-    outside_sc: 'This map covers South Carolina. That address is in another state.',
+    outside_sc: 'This map covers ' + HM.STATE.name + '. That address is in another state.',
     no_tract: 'We could not place that spot in a census neighborhood. Tap the map where you live instead.',
     timeout: 'The address service did not answer. Tap the map where you live instead.',
     route: 'A rural route or post office box cannot be placed on the map. Type the street address of the house, ' +
@@ -549,11 +552,11 @@
     clearChoices();
     const p = HM.parseQuery($('q').value);
     if (p.kind === 'empty') { status(MESSAGES.empty); return; }
-    if (p.state && p.state !== 'SC' && p.kind !== 'address' && p.kind !== 'route') { clearForSearch(); status(MESSAGES.outside_sc); return; }
+    if (p.state && p.state !== HM.STATE.postal && p.kind !== 'address' && p.kind !== 'route') { clearForSearch(); status(MESSAGES.outside_sc); return; }
     status('Looking up the address…');
     P.ready.then(() => {
       if (p.kind === 'zip') {
-        if (!p.zip.startsWith('29')) { clearForSearch(); status(MESSAGES.outside_sc); return; }
+        if (!HM.STATE.zip_prefixes.some((z) => p.zip.startsWith(z))) { clearForSearch(); status(MESSAGES.outside_sc); return; }
         const z = P.places && P.places.zips[p.zip];
         if (!z) { clearForSearch(); status(MESSAGES.no_match); return; }
         return openPlace({ label: 'ZIP code ' + p.zip, lat: z[0], lon: z[1] });

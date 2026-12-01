@@ -81,6 +81,21 @@
       add(tdd, "span", "num pct", money.total > 0 ? "100%" : "");
       const fy = FS.fyRange(mine);
       if (fy.max) add(body, "p", "muted", `Fiscal year ending ${FS.fmtDate(fy.max)}.`);
+      // a hospital's own note (flows/curated/other_income_notes.json), once, with its sources
+      const noted = mine.find((l) => l.note);
+      if (noted) {
+        const p = add(body, "p", "note", noted.note);
+        const srcs = (noted.source_ref && noted.source_ref.note_sources) || [];
+        srcs.forEach((s, i) => {
+          p.appendChild(document.createTextNode(i ? ", " : " Sources: "));
+          const a = add(p, "a", null, String(i + 1));
+          a.href = s.url;
+          a.title = s.what;
+          a.rel = "noopener";
+          a.target = "_blank";
+        });
+        if (srcs.length) p.appendChild(document.createTextNode("."));
+      }
     }
     for (const g of grants) {
       const sys = g.system_id && idx.get(g.system_id);

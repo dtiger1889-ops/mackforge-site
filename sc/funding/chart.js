@@ -19,7 +19,7 @@
       if (!s) {
         s = { source: l.source, target: l.target, flow: l.flow, kind: l.kind, program: l.program || null, part: l.part || null,
               part_label: (l.part && FS.partLabels && FS.partLabels[l.part]) || null, value: 0,
-              ccns: new Set(), methods: new Set(), fy_min: null, fy_max: null, refs: [], system_id: l.system_id || null, parts: 0,
+              ccns: new Set(), methods: new Set(), notes: new Set(), fy_min: null, fy_max: null, refs: [], system_id: l.system_id || null, parts: 0,
               amount_text: l.amount_text || null, approximate: false };
         m.set(key, s);
       }
@@ -29,13 +29,14 @@
       if (s.parts > 1) s.amount_text = null; // one source's own words belong to one award only
       if (l.ccn != null) s.ccns.add(String(l.ccn));
       if (l.method) s.methods.add(l.method);
+      if (l.note) s.notes.add(l.note);
       if (l.fiscal_year_end) {
         if (s.fy_min === null || l.fiscal_year_end < s.fy_min) s.fy_min = l.fiscal_year_end;
         if (s.fy_max === null || l.fiscal_year_end > s.fy_max) s.fy_max = l.fiscal_year_end;
       }
       if (s.refs.length < 2 && l.source_ref) s.refs.push(l.source_ref);
     }
-    return [...m.values()].map((s) => ({ ...s, ccns: [...s.ccns], methods: [...s.methods] }));
+    return [...m.values()].map((s) => ({ ...s, ccns: [...s.ccns], methods: [...s.methods], notes: [...s.notes] }));
   };
 
   // The links that size the chart: cost-report money only

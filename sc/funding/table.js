@@ -48,7 +48,7 @@
         fiscal_year_end: l.fiscal_year_end || "",
         ccn: lf ? (idx.get(lf) || {}).label || l.ccn : sys ? `${sys.label} (awarded to the system)` : "",
         leaf: lf || null,
-        method: l.method || "",
+        method: [l.method, l.note].filter(Boolean).join(" "),
       };
     });
 

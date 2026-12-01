@@ -150,6 +150,8 @@
       method: () => {
         const m = l.methods[0];
         if (m) add(tip, "p", "tip-method", m + (l.methods.length > 1 ? " The rate differs by fiscal year, and the table shows each one." : ""));
+        // a hospital's own note shows only on a band that is that one hospital's money
+        if (l.notes && l.notes.length && l.ccns.length === 1) add(tip, "p", "tip-method", l.notes[0]);
         if (l.flow === "grant") {
           const sys = l.system_id && idx.get(l.system_id);
           const t = idx.get(l.target.id) || {};

@@ -1,7 +1,7 @@
 {
   "from": "January 3, 2027",
   "source": "South Carolina Election Commission, 2026 general election results",
-  "source_url": "https://scvotes.gov/elections-statistics/election-results/",
+  "source_url": "https://scvotes.gov/2026-general-election-results/",
   "members": {
     "1": { "name": "Nancy Lacore", "party": "Democrat" },
     "2": { "name": "Joe Wilson", "party": "Republican" },

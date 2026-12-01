@@ -30,12 +30,14 @@
     getJ('data/tracts.geojson'), getJ('data/hospitals.geojson'), getJ('data/border_hospitals.geojson'),
     getJ('config/hospital_view.json').catch(() => ({})), getJ('config/explainers.json'), getJ('config/links.json'),
     getJ('data/sources.json'), getJ('data/places.json').catch(() => null),
-    getJ('config/representatives.json').catch(() => null)
-  ]).then(([tracts, hosp, border, view, explainers, links, sources, places, reps]) => {
+    getJ('config/representatives.json').catch(() => null), getJ('data/tract_inside.json').catch(() => ({}))
+  ]).then(([tracts, hosp, border, view, explainers, links, sources, places, reps, inside]) => {
     P.places = places;
     P.reps = reps;
-    P.tractList = tracts.features.map((f) => Object.assign({}, f.properties,
-      { lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }));
+    // lon/lat: the tract's population center; in_lon/in_lat: a point inside its outline (data/tract_inside.json)
+    P.tractList = tracts.features.map((f) => { const ip = inside[f.properties.geoid];
+      return Object.assign({}, f.properties, { lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] },
+        ip ? { in_lon: ip[0], in_lat: ip[1] } : {}); });
     P.tracts = {};
     P.tractList.forEach((t) => { P.tracts[t.geoid] = t; });
     P.sc = index(hosp);

@@ -149,7 +149,8 @@ window.HM_CARDS = (window.HM_CARDS || []).concat(['whatif']);
     });
     map.setFilter('whatif-closed', ['in', ['get', 'id'], ['literal', [...S.closed]]]);
     map.setLayoutProperty('whatif-closed', 'visibility', S.closed.size ? 'visible' : 'none');
-    // where they would go: a dashed line from each group's people-weighted middle to its new door, and the door named
+    // where they would go: a dashed line from inside each group (HM.whatIf: the member neighborhood nearest the group's
+    // people-weighted middle) to its new door, and the door named
     const answered = r.dest.reduce((s, d) => s + d.people, 0);
     const feats = [];
     r.dest.forEach((d, rank) => {

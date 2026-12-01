@@ -12,6 +12,7 @@ window.HM_CARDS = (window.HM_CARDS || []).concat(['whatif']);
   const KEY_TITLE = 'Drive if these closed';
   const KEY_NOTE = 'Outlined areas: neighborhoods whose nearest emergency room changes, colored by the new drive.';
   const CLOSED_LABEL = 'Closed in this what-if';
+  const ROUTE_LABEL = 'Dashed line: from the outlined neighborhoods to the emergency room they would drive to instead';
   const SRC_LINE = 'People: 2020 census; ' + HM.DRIVE_SRC;
   const AREA_LAYERS = ['whatif-areas', 'whatif-edge', 'whatif-closed', 'whatif-routes', 'whatif-route-minutes', 'whatif-destinations'];
   const EMPTY = 'data/whatif_empty.geojson';
@@ -79,12 +80,26 @@ window.HM_CARDS = (window.HM_CARDS || []).concat(['whatif']);
         sw.classList.add('light-ring');
         icon.appendChild(sw);
         row.append(icon, el('span', 'key-label', CLOSED_LABEL));
-        sec.appendChild(row);
+        // inside the section's .legend, where map.css lays a key row out (mark beside its words)
+        (sec.querySelector('.legend') || sec).appendChild(row);
+      }
+      // the dashed route line, drawn as the map draws it (the layer's own color and width, dashed); shown while lines are
+      if (!sec.querySelector('.whatif-key-route')) {
+        const l = layerOf('whatif-routes').paint, row = el('div', 'key-row whatif-key-route');
+        row.dataset.for = 'whatif-routes';
+        const icon = el('span', 'key-icon'), sw = el('span', 'line-swatch');
+        sw.style.borderTopWidth = Math.round(l['line-width']) + 'px';
+        sw.style.borderTopColor = l['line-color'];
+        sw.style.borderTopStyle = 'dashed';
+        icon.appendChild(sw);
+        row.append(icon, el('span', 'key-label', ROUTE_LABEL));
+        row.hidden = window.scMap.getLayoutProperty('whatif-routes', 'visibility') === 'none';
+        (sec.querySelector('.legend') || sec).appendChild(row);
       }
     } else {
       if (keySaved != null) t.textContent = keySaved;
       keySaved = null;
-      sec.querySelectorAll('.whatif-key-note, .whatif-key-closed').forEach((n) => n.remove());
+      sec.querySelectorAll('.whatif-key-note, .whatif-key-closed, .whatif-key-route').forEach((n) => n.remove());
     }
   };
 
@@ -150,6 +165,8 @@ window.HM_CARDS = (window.HM_CARDS || []).concat(['whatif']);
     edgeLabels();
     const minutes = mode() === 'minutes';
     map.setLayoutProperty('whatif-routes', 'visibility', feats.length ? 'visible' : 'none');
+    const routeKey = document.querySelector('#key-body .whatif-key-route');
+    if (routeKey) routeKey.hidden = !feats.length;
     map.setLayoutProperty('whatif-route-minutes', 'visibility', feats.length && minutes ? 'visible' : 'none');
     map.setLayoutProperty('whatif-destinations', 'visibility', feats.length && !minutes ? 'visible' : 'none');
   };
@@ -197,6 +214,10 @@ window.HM_CARDS = (window.HM_CARDS || []).concat(['whatif']);
       const answered = r.dest.reduce((s, d) => s + d.people, 0);
       const shown = Math.max(DEST_SHOWN, r.dest.filter((d) => answered && d.people / answered >= ROUTE_SHARE).length);
       box.appendChild(el('h3', null, 'Where they would go instead'));
+      // the dashed lines on the map, said where the card covers the map key (paint draws the same set)
+      if (r.dest.some((d) => door(d.to) && d.lon != null && answered && d.people / answered >= ROUTE_SHARE)) {
+        box.appendChild(el('p', null, 'On the map, a dashed line runs from those neighborhoods to each emergency room they would drive to instead.'));
+      }
       const ul = el('ul', 'dest-list');
       HM.destLines(rows.slice(0, shown), mode()).forEach((t) => ul.appendChild(el('li', null, t)));
       if (rows.length > shown) ul.appendChild(el('li', null, 'and ' + (rows.length - shown) + ' more'));

@@ -11,7 +11,8 @@
 // variants (a list of {label, paint, legend?}: radio buttons under the checkbox that swap the paint and legend),
 // map_key (true: the legend is also shown on the map itself while the layer is visible; key_title names it there).
 // Events on document: 'map-ready' {layers}; 'layer-card' {card, properties, lngLat};
-// 'map-tap' {lngLat, point} (cancelable: a listener that calls preventDefault() stops the popup).
+// 'map-tap' {lngLat, point} (cancelable: a listener that calls preventDefault() stops the popup); it fires only when no
+// card or popup dot or label is under the tap or, on a phone, within a fingertip of it (window.scHitAt).
 function fail() { document.getElementById('error').hidden = false; }
 
 function legendFor(items) {
@@ -198,13 +199,38 @@ Promise.all([
       if (legendBox) toggles.appendChild(legendBox);
     });
 
-    // A tap on a layer with a "card" key goes to whoever draws that card; otherwise one generic popup:
-    // every layer with a "popup" key contributes its listed properties.
+    // A fingertip is wider than a dot: on a phone (or a screen whose main pointer is a finger) a tap within 22 px of a
+    // dot's center counts as a tap on that dot (a 44 px circle, WCAG 2.5.5's size); a mouse keeps the exact pixel.
+    // window.scTapReach overrides it.
+    const tapReach = () => window.scTapReach != null ? window.scTapReach
+      : (innerWidth < 768 || matchMedia('(pointer: coarse)').matches ? 22 : 0);
+    // the feature a tap at point means among the layers ids: the one drawn under the exact pixel, else the dot whose
+    // center is nearest within reach; null when none
+    const hitAt = (point, ids) => {
+      if (!ids.length) return null;
+      const exact = map.queryRenderedFeatures(point, { layers: ids })[0];
+      if (exact) return exact;
+      const r = tapReach(), x = point.x, y = point.y;
+      const circles = ids.filter(id => map.getLayer(id) && map.getLayer(id).type === 'circle');
+      if (!(r > 0) || !circles.length) return null;
+      const near = map.queryRenderedFeatures([[x - r, y - r], [x + r, y + r]], { layers: circles })
+        .filter(f => f.geometry && f.geometry.type === 'Point');
+      const i = window.HM.pickNearest(near.map((f, i) => {
+        const p = map.project(f.geometry.coordinates);
+        return { x: p.x, y: p.y, i };
+      }), x, y, r);
+      return i == null ? null : near[i];
+    };
+    window.scHitAt = hitAt;
+
+    // A tap on a dot or label of a layer with a "card" key goes to whoever draws that card; a dot of a layer with a
+    // "popup" key opens its own popup; otherwise map-tap, then one generic popup from the area layers under the tap.
     const cardLayers = layers.filter(l => l.card);
     const popupLayers = layers.filter(l => l.popup);
+    const tappable = layers.filter(l => (l.card || l.popup) && (l.type === 'circle' || l.type === 'symbol'));
     map.on('click', e => {
-      const shown = cardLayers.filter(l => map.getLayoutProperty(l.id, 'visibility') !== 'none').map(l => l.id);
-      const hit = shown.length ? map.queryRenderedFeatures(e.point, { layers: shown })[0] : null;
+      const shown = tappable.filter(l => map.getLayoutProperty(l.id, 'visibility') !== 'none').map(l => l.id);
+      const hit = hitAt(e.point, shown);
       // on a phone, while the key is open: a tap on a dot closes the key and opens the dot's card; a tap on open map
       // only closes the key (as a map app closes an open panel first), with no lookup
       if (innerWidth < 768 && mapKey.dataset.open === 'true') {
@@ -212,15 +238,26 @@ Promise.all([
         if (!hit) return;
       }
       if (hit) {
-        const l = cardLayers.find(c => c.id === hit.layer.id);
-        document.dispatchEvent(new CustomEvent('layer-card',
-          { detail: { card: l.card, properties: hit.properties, lngLat: e.lngLat } }));
+        const l = layers.find(c => c.id === hit.layer.id);
+        if (l.card) {
+          document.dispatchEvent(new CustomEvent('layer-card',
+            { detail: { card: l.card, properties: hit.properties, lngLat: e.lngLat } }));
+          return;
+        }
+        const box = document.createElement('div');
+        Object.entries(l.popup).forEach(([key, name]) => {
+          const d = document.createElement('div');
+          d.textContent = name + ': ' + hit.properties[key];
+          box.appendChild(d);
+        });
+        const at = hit.geometry && hit.geometry.type === 'Point' ? hit.geometry.coordinates : e.lngLat;
+        new maplibregl.Popup().setLngLat(at).setHTML(box.innerHTML).addTo(map);
         return;
       }
       const tap = new CustomEvent('map-tap', { cancelable: true, detail: { lngLat: e.lngLat, point: e.point } });
       if (!document.dispatchEvent(tap)) return;
       const box = document.createElement('div');
-      popupLayers.forEach(l => {
+      popupLayers.filter(l => !tappable.includes(l)).forEach(l => {
         const f = map.queryRenderedFeatures(e.point, { layers: [l.id] })[0];
         if (!f) return;
         Object.entries(l.popup).forEach(([key, name]) => {

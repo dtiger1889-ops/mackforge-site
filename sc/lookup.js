@@ -6,7 +6,7 @@
   const GEO = 'https://geocoding.geo.census.gov/geocoder/geographies/';
   const GEO_TAIL = '&benchmark=Public_AR_Current&vintage=Current_Current&layers=all&format=jsonp&callback=';
   const VIEW_DEFAULTS = { time_display: 'bands', whatif: false, tap_lookup: 'nearest_center', andrews_quote: false };
-  const SENATOR = 'A U.S. senator’s office can help when you are stuck with a federal agency: Social Security and Medicare ' +
+  const SENATOR = 'A congressional office (your U.S. representative’s or either of your two U.S. senators’) can help when you are stuck with a federal agency: Social Security and Medicare ' +
     'benefits, veterans’ benefits, passports and visas, immigration cases, the IRS. Staff can ask the agency to look at your ' +
     'case and help move it along. They cannot make an agency speed up or decide in your favor, give legal advice, or step ' +
     'into a case before a court. An office may also say it cannot help with matters run by state or local government. ' +
@@ -29,9 +29,11 @@
   P.data = Promise.all([
     getJ('data/tracts.geojson'), getJ('data/hospitals.geojson'), getJ('data/border_hospitals.geojson'),
     getJ('config/hospital_view.json').catch(() => ({})), getJ('config/explainers.json'), getJ('config/links.json'),
-    getJ('data/sources.json'), getJ('data/places.json').catch(() => null)
-  ]).then(([tracts, hosp, border, view, explainers, links, sources, places]) => {
+    getJ('data/sources.json'), getJ('data/places.json').catch(() => null),
+    getJ('config/representatives.json').catch(() => null)
+  ]).then(([tracts, hosp, border, view, explainers, links, sources, places, reps]) => {
     P.places = places;
+    P.reps = reps;
     P.tractList = tracts.features.map((f) => Object.assign({}, f.properties,
       { lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }));
     P.tracts = {};
@@ -338,7 +340,7 @@
     blocks.forEach((b) => {
       const d = P.el('div', 'blk blk-' + b.key);
       if (b.key === 'senator') {
-        d.appendChild(P.el('h3', null, 'What a U.S. senator’s office can help with'));
+        d.appendChild(P.el('h3', null, 'What a congressional office can help with'));
         d.appendChild(P.el('p', null, SENATOR));
         d.appendChild(P.src(SENATOR_SRC.name, SENATOR_SRC.url));
         frag.appendChild(d);
@@ -363,8 +365,7 @@
       }
       if (b.key === 'district') {
         const row = P.el('p', 'links');
-        row.append(P.link('Find your U.S. House member', P.outbound('house.gov')), ' · ',
-          P.link('All your districts', P.outbound('rfa.maps.arcgis.com')));
+        row.append(P.link('More information on your voting district', P.outbound('rfa.maps.arcgis.com')));
         d.appendChild(row);
       }
       if (b.chips && b.chips.length && P.chips) d.appendChild(P.chips(b.hospital));
@@ -384,7 +385,7 @@
   P.showLookup = (g, note, after) => {
     const tract = P.tracts[g.tract] || null;
     P.lookupTract = g.tract || null; // the open card's neighborhood (the probe checks the what-if block against it)
-    const blocks = HM.lookupCard(tract, P.sc, P.border, P.view.time_display, { cd: g.cd, county: g.county },
+    const blocks = HM.lookupCard(tract, P.sc, P.border, P.view.time_display, { cd: g.cd, county: g.county, reps: P.reps },
       P.explainers.trauma);
     const node = P.el('div', 'lookup');
     if (note) node.appendChild(P.el('p', 'note', note));
@@ -569,13 +570,11 @@
     });
   });
 
-  // A tap on the map where nothing else answers it: look up that spot.
-  const POPUP_FIRST = ['border-er', 'hospitals-other'];
+  // A tap on the map where nothing else answers it (app.js sends map-tap only when no dot or label is under or near
+  // the tap): look up that spot.
   document.addEventListener('map-tap', (e) => {
     const map = window.scMap;
     if (!P.view) return;
-    const shown = POPUP_FIRST.filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
-    if (shown.length && map.queryRenderedFeatures(e.detail.point, { layers: shown }).length) return;
     e.preventDefault();
     const { lng, lat } = e.detail.lngLat;
     if (P.view.tap_lookup === 'census') {

@@ -1,0 +1,14 @@
+{
+  "from": "January 3, 2027",
+  "source": "2026 U.S. House election results in South Carolina",
+  "source_url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_South_Carolina",
+  "members": {
+    "1": { "name": "Nancy Lacore", "party": "Democrat" },
+    "2": { "name": "Joe Wilson", "party": "Republican" },
+    "3": { "name": "Sheri Biggs", "party": "Republican" },
+    "4": { "name": "William Timmons", "party": "Republican" },
+    "5": { "name": "Wes Climer", "party": "Republican" },
+    "6": { "name": "Jim Clyburn", "party": "Democrat" },
+    "7": { "name": "Russell Fry", "party": "Republican" }
+  }
+}

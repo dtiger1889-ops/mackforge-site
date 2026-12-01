@@ -328,8 +328,12 @@
       }
     }
     if (place) {
-      blocks.push({ key: 'district', lines: ['You are in Congressional District ' + place.cd + ', ' + place.county + ' County.'],
-        src: 'U.S. Census Bureau address service, current districts' });
+      // place.reps: config/representatives.json ({from, source, source_url, members: {cd: {name, party}}}), optional
+      const rep = place.reps && place.reps.members && place.reps.members[String(place.cd)];
+      const lines = ['You are in Congressional District ' + place.cd + ', ' + place.county + ' County.'];
+      if (rep) lines.push('Your U.S. representative from ' + place.reps.from + ': ' + rep.name + ' (' + rep.party + ').');
+      blocks.push({ key: 'district', lines, src: 'U.S. Census Bureau address service, current districts' +
+        (rep ? '; ' + place.reps.source : ''), src_url: rep ? place.reps.source_url : undefined });
     }
     blocks.push({ key: 'senator' });
     return blocks;
@@ -404,7 +408,7 @@
 
   // ---- "What if hospitals closed?" ----
   // The banner shown whenever a closed set is on; HM.bannedIn ignores this one sentence.
-  HM.WHATIF_BANNER = 'A what-if, not a forecast. Nothing here says these hospitals will close.';
+  HM.WHATIF_BANNER = 'This shows what would change if these hospitals closed. It does not predict that they will.';
   HM.WHATIF_BANNED = ['will close', 'would close', 'is closing', 'going under', 'doomed'];
   HM.bannedIn = (text) => {
     const t = String(text || '').split(HM.WHATIF_BANNER).join(' ').toLowerCase();
@@ -549,6 +553,18 @@
     const b = names[doors[entries[0][0]]] || { name: doors[entries[0][0]] };
     return ['In this what-if your nearest emergency room would be ' + placeName(a) + ': ' + HM.timeText(nw.min, mode) + ' ' +
       NOTRAFFIC + '. Today it is ' + b.name + ', ' + HM.timeText(entries[0][1], mode) + '.'];
+  };
+
+  // A finger tap near a dot: cands is a list of {x, y, i} (a dot's screen center, its index in the caller's list).
+  // Returns the i of the candidate nearest (x, y) within reach px (ties to the earlier one), or null.
+  HM.pickNearest = (cands, x, y, reach) => {
+    if (!(reach > 0)) return null;
+    let best = null, bd = reach * reach;
+    cands.forEach((c) => {
+      const d = (c.x - x) ** 2 + (c.y - y) ** 2;
+      if (d < bd || (d === bd && best === null)) { bd = d; best = c.i; }
+    });
+    return best;
   };
 
   window.HM = HM;

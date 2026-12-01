@@ -179,6 +179,7 @@
     "id": "hospital-names",
     "title": "Hospital names",
     "file": "data/hospitals.geojson",
+    "card": "hospital",
     "filter": ["==", ["get", "er"], true],
     "type": "symbol",
     "minzoom": 6,

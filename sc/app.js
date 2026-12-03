@@ -6,7 +6,7 @@
 // card (a name: a tap on the layer fires 'layer-card' instead of a popup),
 // legend (a list of items drawn under the entry's checkbox: {color, label, ring?, hollow?, radius?, stroke?} (radius and
 // stroke as the layer's circle-radius and circle-stroke-width draw it), {color, area: true, label} (a shaded area),
-// {line, width?, label},
+// {line, width?, dash?, label} (dash: true draws it dashed),
 // {size_note}, or {ramp: [colors], ticks: [labels between them], note?}; any item may name other entries it stands
 // for in layers: [ids]),
 // variants (a list of {label, paint, legend?}: radio buttons under the checkbox that swap the paint and legend),
@@ -58,6 +58,7 @@ function legendFor(items) {
         sw.className = 'line-swatch';
         sw.style.borderTopWidth = (item.width || 2) + 'px';
         sw.style.borderTopColor = item.line;
+        if (item.dash) sw.style.borderTopStyle = 'dashed';
       } else if (item.area) {
         // a shaded area: a small square of its color, not a dot
         sw.className = 'area-swatch';

@@ -44,8 +44,8 @@
       { "color": "#cfcfcf", "area": true, "label": "No ER within an hour by road" },
       { "line": "#1f3a5f", "width": 2.5, "label": "Congressional district line", "layers": ["districts"] },
       { "line": "#8a8a8a", "width": 0.8, "label": "County line", "layers": ["counties"] },
-      { "line": "#1a1a1a", "width": 1.2, "label": "Neighborhood losing its ER", "layers": ["whatif-edge", "closure-outline", "whatif-areas"] },
-      { "line": "#1a1a1a", "width": 2.5, "dash": [2, 1.5], "cap": "round", "label": "Detour route", "layers": ["whatif-routes"] }
+      { "line": "#7b2cbf", "width": 2, "label": "Neighborhood losing its ER", "layers": ["whatif-edge", "closure-outline", "whatif-areas"] },
+      { "line": "#0072b2", "width": 2.5, "dash": [2, 1.5], "cap": "round", "label": "Detour route", "layers": ["whatif-routes"] }
     ]
   },
   {
@@ -85,7 +85,7 @@
     "title": "Edge of the area that relies on the chosen hospital",
     "file": "data/tract_areas.geojson",
     "type": "line",
-    "paint": { "line-color": "#1a1a1a", "line-width": 1.2 },
+    "paint": { "line-color": "#7b2cbf", "line-width": 2 },
     "visible": false,
     "toggle": false
   },
@@ -94,7 +94,7 @@
     "title": "In a what-if: edge of each neighborhood whose nearest emergency room changes",
     "file": "data/tract_areas.geojson",
     "type": "line",
-    "paint": { "line-color": "#1a1a1a", "line-width": 1.2 },
+    "paint": { "line-color": "#7b2cbf", "line-width": 2 },
     "visible": false,
     "toggle": false
   },
@@ -104,7 +104,7 @@
     "file": "data/whatif_empty.geojson",
     "filter": ["==", ["geometry-type"], "LineString"],
     "type": "line",
-    "paint": { "line-color": "#1a1a1a", "line-width": 2.5, "line-dasharray": [2, 1.5] },
+    "paint": { "line-color": "#0072b2", "line-width": 2.5, "line-dasharray": [2, 1.5] },
     "layout": { "line-cap": "round" },
     "visible": false,
     "toggle": false

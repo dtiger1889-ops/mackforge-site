@@ -40,11 +40,12 @@
       { "ramp": ["#06743d", "#148c4a", "#2da155", "#53b45e", "#76c465", "#96d268", "#b3de72", "#ccea83", "#e2f398", "#f6fbb2",
           "#fff7b2", "#fee898", "#fed480", "#fdba6c", "#fb9e5a", "#f67d4a", "#ed5e3c", "#de3f2e", "#ca2427", "#b20c26"],
         "ticks": ["", "", "", "", "15", "", "", "", "", "30", "", "", "", "", "45", "", "", "", ""],
-        "note": "Drive time in minutes, by car, without traffic, along the roads, in 3-minute steps. Green is close. Redder is farther." },
-      { "color": "#cfcfcf", "area": true, "label": "No road to an emergency room within an hour in our data (lakes, marsh, islands with no bridge)" },
+        "note": "Minutes, no traffic" },
+      { "color": "#cfcfcf", "area": true, "label": "No ER within an hour by road" },
       { "line": "#1f3a5f", "width": 2.5, "label": "Congressional district line", "layers": ["districts"] },
       { "line": "#8a8a8a", "width": 0.8, "label": "County line", "layers": ["counties"] },
-      { "line": "#1a1a1a", "width": 2.5, "dash": true, "label": "Dashed line, when hospitals are closed: from the neighborhoods that lose their nearest emergency room to the one they would drive to instead", "layers": ["whatif-routes"] }
+      { "line": "#1a1a1a", "width": 1.2, "label": "Neighborhood losing its ER", "layers": ["whatif-edge", "closure-outline", "whatif-areas"] },
+      { "line": "#1a1a1a", "width": 2.5, "dash": [2, 1.5], "cap": "round", "label": "Detour route", "layers": ["whatif-routes"] }
     ]
   },
   {
@@ -160,7 +161,8 @@
       { "color": "#ffffff", "ring": "#1f3a5f", "radius": 5.5, "stroke": 2, "label": "Did not lose money two years in a row" },
       { "color": "#9a9a9a", "ring": "#1f3a5f", "radius": 5.5, "stroke": 2, "label": "Fewer than two yearly reports to compare" },
       { "color": "#6b6b6b", "hollow": true, "radius": 6, "stroke": 2, "label": "Emergency room in a neighboring state", "layers": ["border-er"] },
-      { "size_note": "Bigger dot: more people have it as their nearest one" }
+      { "color": "#7b2cbf", "ring": "#ffffff", "radius": 5.5, "stroke": 2, "label": "Closed hospital", "layers": ["whatif-closed"] },
+      { "size_note": "Bigger dot: more people rely on it" }
     ]
   },
   {

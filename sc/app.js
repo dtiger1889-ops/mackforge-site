@@ -6,7 +6,7 @@
 // card (a name: a tap on the layer fires 'layer-card' instead of a popup),
 // legend (a list of items drawn under the entry's checkbox: {color, label, ring?, hollow?, radius?, stroke?} (radius and
 // stroke as the layer's circle-radius and circle-stroke-width draw it), {color, area: true, label} (a shaded area),
-// {line, width?, dash?, label} (dash: true draws it dashed),
+// {line, width?, dash?, cap?, label} (dash: the layer's line-dasharray, [dash, gap] in line widths; cap: its line-cap),
 // {size_note}, or {ramp: [colors], ticks: [labels between them], note?}; any item may name other entries it stands
 // for in layers: [ids]),
 // variants (a list of {label, paint, legend?}: radio buttons under the checkbox that swap the paint and legend),
@@ -58,7 +58,17 @@ function legendFor(items) {
         sw.className = 'line-swatch';
         sw.style.borderTopWidth = (item.width || 2) + 'px';
         sw.style.borderTopColor = item.line;
-        if (item.dash) sw.style.borderTopStyle = 'dashed';
+        if (item.dash) {
+          // drawn as MapLibre draws line-dasharray: dash and gap in multiples of the line's width; a round cap (the
+          // layer's line-cap, given as cap) adds half a width to each end of a dash, taking it from the gap
+          const w = item.width || 2, [on, off] = item.dash, cap = item.cap === 'round' ? w : 0;
+          const d = on * w + cap, period = (on + off) * w;
+          sw.style.borderTop = 'none';
+          sw.style.height = w + 'px';
+          sw.style.borderRadius = cap ? w / 2 + 'px' : '';
+          sw.style.background = 'repeating-linear-gradient(90deg, ' + item.line + ' 0 ' + d + 'px, transparent ' +
+            d + 'px ' + period + 'px)';
+        }
       } else if (item.area) {
         // a shaded area: a small square of its color, not a dot
         sw.className = 'area-swatch';

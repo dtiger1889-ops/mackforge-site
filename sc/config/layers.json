@@ -42,7 +42,8 @@
         "ticks": ["", "", "", "", "15", "", "", "", "", "30", "", "", "", "", "45", "", "", "", ""],
         "note": "Drive time in minutes, by car, without traffic, along the roads, in 3-minute steps. Green is close. Redder is farther." },
       { "color": "#cfcfcf", "area": true, "label": "No road to an emergency room within an hour in our data (lakes, marsh, islands with no bridge)" },
-      { "line": "#1f3a5f", "width": 2.5, "label": "Congressional district line (thin gray line: county)", "layers": ["districts", "counties"] },
+      { "line": "#1f3a5f", "width": 2.5, "label": "Congressional district line", "layers": ["districts"] },
+      { "line": "#8a8a8a", "width": 0.8, "label": "County line", "layers": ["counties"] },
       { "line": "#1a1a1a", "width": 2.5, "dash": true, "label": "Dashed line, when hospitals are closed: from the neighborhoods that lose their nearest emergency room to the one they would drive to instead", "layers": ["whatif-routes"] }
     ]
   },

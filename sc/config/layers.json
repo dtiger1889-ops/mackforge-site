@@ -200,7 +200,7 @@
       {
         "line": "#7b2cbf",
         "width": 2,
-        "label": "Neighborhood losing its ER",
+        "label": "Impacted neighborhoods",
         "layers": [
           "whatif-edge",
           "closure-outline",

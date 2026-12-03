@@ -111,7 +111,8 @@ window.HM_CARDS = ['hospital'];
     if (h.medicare_days_share != null && h.medicaid_days_share != null) {
       const mc = pct(h.medicare_days_share), md = pct(h.medicaid_days_share), rest = Math.max(0, 100 - mc - md);
       const b4 = el('div', 'blk blk-payers');
-      b4.appendChild(el('p', null, 'Who covered its patients’ days in the hospital:'));
+      // cost report S-3: days in a bed paid by Medicare (Title XVIII) and Medicaid (Title XIX); the report does not split the rest
+      b4.appendChild(el('p', null, 'Who paid for its patients’ days in a hospital bed:'));
       const bar = el('div', 'pay-bar');
       bar.setAttribute('aria-hidden', 'true');
       [['medicare', mc], ['medicaid', md], ['other', rest]].forEach(([k, v]) => {
@@ -122,7 +123,7 @@ window.HM_CARDS = ['hospital'];
       b4.appendChild(bar);
       const key = el('p', 'pay-key');
       key.innerHTML = '<span class="k pay-medicare"></span>Medicare ' + mc + '% <span class="k pay-medicaid"></span>Medicaid ' + md +
-        '% <span class="k pay-other"></span>Everyone else ' + rest + '%';
+        '% <span class="k pay-other"></span>Private insurance, self-pay and other ' + rest + '%';
       b4.appendChild(key);
       b4.appendChild(P.src(costSrc, h.source_url));
       node.appendChild(b4);

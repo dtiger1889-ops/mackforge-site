@@ -70,11 +70,18 @@ function legendRow(box, item) {
           const [on, off] = Array.isArray(item.dash) && item.dash.length === 2 ? item.dash : [2, 1.5];
           const w = item.width || 2, cap = item.cap === 'round' ? w : 0;
           const d = on * w + cap, period = (on + off) * w;
+          // one span per dash, so a round cap rounds both ends of every dash, as the map draws it
           sw.style.borderTop = 'none';
           sw.style.height = w + 'px';
-          sw.style.borderRadius = cap ? w / 2 + 'px' : '';
-          sw.style.background = 'repeating-linear-gradient(90deg, ' + item.line + ' 0 ' + d + 'px, transparent ' +
-            d + 'px ' + period + 'px)';
+          sw.style.display = 'flex';
+          sw.style.overflow = 'hidden';
+          for (let x = 0; x < 16; x += period) {
+            const dash = document.createElement('span');
+            dash.className = 'line-dash';
+            dash.style.cssText = 'flex:none;width:' + d + 'px;height:' + w + 'px;margin-right:' + (period - d) +
+              'px;background:' + item.line + (cap ? ';border-radius:' + w / 2 + 'px' : '');
+            sw.appendChild(dash);
+          }
         }
       } else if (item.area) {
         // a shaded area: a small square of its color, not a dot
@@ -144,7 +151,8 @@ Promise.all([
   map.on('load', () => {
     layers.forEach(l => {
       // one source per file, shared by every entry that reads it
-      if (!map.getSource(l.file)) map.addSource(l.file, { type: 'geojson', data: l.file });
+      // the built site stamps v (the file's content hash), so a saved older copy of the data is never drawn
+      if (!map.getSource(l.file)) map.addSource(l.file, { type: 'geojson', data: l.v ? l.file + '?v=' + l.v : l.file });
       const spec = {
         id: l.id, type: l.type, source: l.file, paint: l.paint,
         layout: Object.assign({}, l.layout || {}, { visibility: l.visible ? 'visible' : 'none' })
@@ -168,7 +176,7 @@ Promise.all([
         keyBody.appendChild(keyBox);
         mapKey.hidden = false;
         // the closed key button shows a sliver of the first color ramp, so it reads as "the colors" at a glance
-        const ramp = l.legend.find(i => i.ramp);
+        const ramp = l.legend.find(i => i && i.ramp);
         const chip = mapKey.querySelector('.key-chip-ramp');
         if (ramp && !chip.style.background) chip.style.background = 'linear-gradient(90deg, ' + ramp.ramp.join(', ') + ')';
       }

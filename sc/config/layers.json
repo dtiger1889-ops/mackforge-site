@@ -40,7 +40,7 @@
   {
     "id": "drive-areas",
     "title": "Drive to a hospital emergency room",
-    "key_title": "Drive to the nearest hospital emergency room",
+    "key_title": "Drive Time to Nearest Emergency Room",
     "file": "data/drive_zones.geojson",
     "type": "fill",
     "paint": {
@@ -173,7 +173,8 @@
           "",
           ""
         ],
-        "note": "Minutes, no traffic"
+        "note": "Minutes, no traffic",
+        "note_link": "Methods"
       },
       {
         "color": "#cfcfcf",

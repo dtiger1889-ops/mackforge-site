@@ -51,6 +51,19 @@ function legendRow(box, item) {
         const n = document.createElement('div');
         n.className = 'legend-note';
         n.textContent = item.note;
+        if (item.note_link) {
+          // opens the side menu at "Sources and method", where the drive times are explained
+          const a = document.createElement('button');
+          a.type = 'button';
+          a.className = 'legend-link';
+          a.textContent = item.note_link;
+          a.addEventListener('click', () => {
+            const box = document.getElementById('sources-box');
+            if (window.HMpage && window.HMpage.setMenu) window.HMpage.setMenu(true);
+            if (box) { box.open = true; box.scrollIntoView({ block: 'start' }); box.querySelector('summary').focus(); }
+          });
+          n.append(' ', a);
+        }
         row.appendChild(n);
       }
     } else {

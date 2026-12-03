@@ -67,8 +67,10 @@ function legendRow(box, item) {
           // drawn as MapLibre draws line-dasharray: dash and gap in multiples of the line's width; a round cap (the
           // layer's line-cap, given as cap) adds half a width to each end of a dash, taking it from the gap
           // a dash that is not a [dash, gap] pair (an older config) falls back to the route layer's pattern
-          const [on, off] = Array.isArray(item.dash) && item.dash.length === 2 ? item.dash : [2, 1.5];
-          const w = item.width || 2, cap = item.cap === 'round' ? w : 0;
+          // so does a pair whose dash or gap is not a positive number, which would draw nothing or never end
+          const ok = Array.isArray(item.dash) && item.dash.length === 2 && item.dash.every(n => Number.isFinite(n) && n > 0);
+          const [on, off] = ok ? item.dash : [2, 1.5];
+          const w = Number.isFinite(item.width) && item.width > 0 ? item.width : 2, cap = item.cap === 'round' ? w : 0;
           const d = on * w + cap, period = (on + off) * w;
           // one span per dash, so a round cap rounds both ends of every dash, as the map draws it
           sw.style.borderTop = 'none';
@@ -176,7 +178,7 @@ Promise.all([
         keyBody.appendChild(keyBox);
         mapKey.hidden = false;
         // the closed key button shows a sliver of the first color ramp, so it reads as "the colors" at a glance
-        const ramp = l.legend.find(i => i && i.ramp);
+        const ramp = l.legend.find(i => i && Array.isArray(i.ramp));
         const chip = mapKey.querySelector('.key-chip-ramp');
         if (ramp && !chip.style.background) chip.style.background = 'linear-gradient(90deg, ' + ramp.ramp.join(', ') + ')';
       }

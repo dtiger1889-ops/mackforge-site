@@ -140,7 +140,9 @@ Promise.all([
     maxZoom: cfg.max_zoom,
     maxBounds: cfg.max_bounds,
     // the base map's own credits come from its style; this adds the road and routing credit (config/map.json)
-    attributionControl: cfg.attribution ? { customAttribution: cfg.attribution } : true
+    attributionControl: cfg.attribution ? { customAttribution: cfg.attribution } : true,
+    // only the test probe sets window.HM_TEST (before the page loads); 300 is MapLibre's own default, so visitors see no change
+    fadeDuration: window.HM_TEST && window.HM_TEST.fadeDuration != null ? window.HM_TEST.fadeDuration : 300
   });
   map.addControl(new maplibregl.NavigationControl(), 'top-right');
   map.on('error', () => { if (!map.isStyleLoaded()) fail(); });

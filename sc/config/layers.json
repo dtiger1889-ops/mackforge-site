@@ -489,6 +489,9 @@
     "map_key": true,
     "legend": [
       {
+        "size_note": "Bigger dot: more people rely on it"
+      },
+      {
         "color": "#111111",
         "ring": "#ffffff",
         "radius": 5.5,
@@ -528,9 +531,6 @@
         "layers": [
           "whatif-closed"
         ]
-      },
-      {
-        "size_note": "Bigger dot: more people rely on it"
       }
     ],
     "v": "c51c456dbb"

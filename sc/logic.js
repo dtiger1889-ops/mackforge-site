@@ -431,8 +431,8 @@
   // How full it runs: beds (CMS: "beds available for use by patients") and the yearly average share in use, from
   // the same cost report. The data field keeps its old name, staffed_beds.
   HM.bedsLine = (h) => (h.staffed_beds && h.occupancy_avg != null
-    ? 'On an average day, about ' + num(Math.round(h.occupancy_avg * h.staffed_beds)) +
-      ' of its ' + num(h.staffed_beds) + ' beds were in use.'
+    ? 'It has ' + num(h.staffed_beds) + ' beds; on an average day about ' + Math.round(h.occupancy_avg * 100) +
+      ' in 100 were in use.'
     : '');
 
   // Where the people of the closed hospitals' neighborhoods would go next: one line per destination row that

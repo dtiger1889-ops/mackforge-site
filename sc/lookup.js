@@ -16,7 +16,7 @@
   const PRIVACY = 'Your address went only to the U.S. Census Bureau’s address service, to place it on the map. This page keeps nothing.';
   P.SENATOR = SENATOR;
 
-  const getJ = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
+  const getJ = (u) => fetch(u, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
   const index = (fc) => {
     const out = {};
     fc.features.forEach((f) => {

@@ -182,7 +182,7 @@
         "label": "No ER within an hour by road"
       },
       {
-        "color": "#f2f3f0",
+        "color": "rgba(242, 243, 240, 0.85)",
         "area": true,
         "label": "Outside South Carolina (faded)",
         "layers": [

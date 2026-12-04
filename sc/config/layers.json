@@ -182,6 +182,14 @@
         "label": "No ER within an hour by road"
       },
       {
+        "color": "#f2f3f0",
+        "area": true,
+        "label": "Outside South Carolina (faded)",
+        "layers": [
+          "outside-sc"
+        ]
+      },
+      {
         "line": "#1f3a5f",
         "width": 2.5,
         "label": "Congressional district line",
@@ -198,11 +206,11 @@
         ]
       },
       {
-        "line": "#2979ff",
-        "width": 2.5,
+        "line": "#a39d93",
+        "width": 2,
         "casing": {
           "color": "#ffffff",
-          "width": 1
+          "width": 0.75
         },
         "label": "Major highway",
         "layers": [
@@ -368,13 +376,13 @@
           "zoom"
         ],
         5,
-        3,
+        2.4,
         6.3,
-        4.5,
+        3.5,
         10,
-        7,
+        5.5,
         14,
-        10
+        8.5
       ]
     },
     "visible": true,
@@ -419,7 +427,7 @@
       "line-cap": "round"
     },
     "paint": {
-      "line-color": "#2979ff",
+      "line-color": "#a39d93",
       "line-width": [
         "interpolate",
         [
@@ -429,13 +437,13 @@
           "zoom"
         ],
         5,
-        1.5,
+        1.2,
         6.3,
-        2.5,
+        2,
         10,
-        4.5,
+        3.5,
         14,
-        7
+        6
       ]
     },
     "visible": true,
@@ -443,6 +451,73 @@
       "major-highways-casing",
       "highway-names"
     ]
+  },
+  {
+    "id": "highway-names",
+    "title": "Interstate numbers",
+    "source": "openmaptiles",
+    "source_layer": "transportation_name",
+    "minzoom": 6,
+    "filter": [
+      "all",
+      [
+        "==",
+        [
+          "get",
+          "network"
+        ],
+        "us-interstate"
+      ],
+      [
+        "!",
+        [
+          "in",
+          ";",
+          [
+            "get",
+            "ref"
+          ]
+        ]
+      ]
+    ],
+    "type": "symbol",
+    "layout": {
+      "symbol-placement": "line",
+      "text-field": [
+        "concat",
+        "I-",
+        [
+          "get",
+          "ref"
+        ]
+      ],
+      "text-font": [
+        "Noto Sans Bold"
+      ],
+      "text-size": 11,
+      "symbol-spacing": 350
+    },
+    "paint": {
+      "text-color": "#5c5750",
+      "text-halo-color": "#ffffff",
+      "text-halo-width": 2
+    },
+    "visible": true,
+    "toggle": false
+  },
+  {
+    "id": "outside-sc",
+    "title": "Outside South Carolina, faded",
+    "file": "data/outside_sc.geojson",
+    "type": "fill",
+    "paint": {
+      "fill-color": "#f2f3f0",
+      "fill-opacity": 0.85,
+      "fill-outline-color": "rgba(0,0,0,0)"
+    },
+    "visible": true,
+    "toggle": false,
+    "v": "24f3311e03"
   },
   {
     "id": "districts",
@@ -741,59 +816,6 @@
     "visible": false,
     "toggle": false,
     "v": "c51c456dbb"
-  },
-  {
-    "id": "highway-names",
-    "title": "Interstate numbers",
-    "source": "openmaptiles",
-    "source_layer": "transportation_name",
-    "minzoom": 6,
-    "filter": [
-      "all",
-      [
-        "==",
-        [
-          "get",
-          "network"
-        ],
-        "us-interstate"
-      ],
-      [
-        "!",
-        [
-          "in",
-          ";",
-          [
-            "get",
-            "ref"
-          ]
-        ]
-      ]
-    ],
-    "type": "symbol",
-    "layout": {
-      "symbol-placement": "line",
-      "text-field": [
-        "concat",
-        "I-",
-        [
-          "get",
-          "ref"
-        ]
-      ],
-      "text-font": [
-        "Noto Sans Bold"
-      ],
-      "text-size": 11,
-      "symbol-spacing": 350
-    },
-    "paint": {
-      "text-color": "#2979ff",
-      "text-halo-color": "#ffffff",
-      "text-halo-width": 2
-    },
-    "visible": true,
-    "toggle": false
   },
   {
     "id": "hospital-names",

@@ -423,24 +423,8 @@
       (h.licensee || 'the same owner') + ', so they are not shown here.'
   })[h.money] || '';
 
-  // Profit from the cost report, said once: the patient-care figure (operating margin) and the all-income figure
-  // (total margin, adding investments, gifts and grants) are both shown only when they round differently.
-  HM.marginLine = (h) => {
-    if (h.money === 'no_report' || h.money === 'shared_number') return '';
-    const op = h.operating_margin, tot = h.total_margin;
-    if (op == null && tot == null) return '';
-    const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-    const pc = (m) => Math.round(Math.abs(m) * 100);
-    // the margin named, then what it means in dollars
-    const say = (m) => (pc(m) === 0 ? 'about broke even' : pc(m) + '% ' + (m > 0 ? 'profit' : 'loss'));
-    const mean = (m, base) => (pc(m) === 0 ? 'it spent about what ' + base
-      : m > 0 ? 'of every $100 ' + base + ', $' + pc(m) + ' was left after paying its costs'
-        : 'for every $100 ' + base + ', it spent $' + (100 + pc(m)));
-    if (tot == null) return 'On patient care: ' + say(op) + '. ' + cap(mean(op, 'patient care brought in')) + '.';
-    if (op == null || say(op) === say(tot)) return cap(say(tot)) + '. ' + cap(mean(tot, 'it took in')) + '.';
-    return 'On patient care: ' + say(op) + ' (' + mean(op, 'patient care brought in') + '). Counting its other income too ' +
-      '(investments, gifts, grants): ' + say(tot) + '.';
-  };
+  // Profit from the cost report: the words live in margin_words.js, shared with the funding chart.
+  HM.marginLine = (h) => window.SCMargin.line(h);
 
   // How full it runs: beds (CMS: "beds available for use by patients") and the yearly average share in use, from
   // the same cost report. The data field keeps its old name, staffed_beds.

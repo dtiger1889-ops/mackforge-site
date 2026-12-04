@@ -46,6 +46,34 @@
   // "15.0%", with the decimals the token card.percent_decimals sets
   FS.fmtShare = (share, tokens) => (100 * share).toFixed(FS.tok("card.percent_decimals", tokens)) + "%";
 
+  // The card's margin block (phase 2, P1), in this order: the latest year in the shared words (margin_words.js, the same
+  // sentence the map's card says), its year, the year before, then the places phase 2's other packages fill:
+  //   .margin-flag  the outside-money flag sentence, shown with the margins toggle off too (P2 adds the second mark's line)
+  //   .margin-cut   the "With the cut" sentence, only when ctx.cutAmount (dollars, set by P3's toggle) is a number
+  // Missing figures leave their line out; a hospital with no margin at all gets no block.
+  FS.marginBlock = (body, node, ctx) => {
+    const M = window.SCMargin;
+    const latest = M ? M.line(node) : "";
+    if (!latest) return null;
+    add(body, "h3", null, "Profit margin");
+    const box = add(body, "div", "margin");
+    add(box, "p", "margin-latest", latest);
+    if (node.fy_end) add(box, "p", "muted margin-year", `Year ending ${FS.fmtDate(String(node.fy_end).slice(0, 10))}.`);
+    const prior = M.priorLine(node);
+    if (prior) add(box, "p", "muted margin-prior", prior);
+    const flag = M.flag(node);
+    if (flag) add(box, "p", "margin-flag", flag);
+    // D6: the second mark's sentence, only while the margins toggle is on (ctx.margins) and with S-10 line 5 from the links
+    if (ctx && ctx.margins) {
+      const h = ctx.supplemental && ctx.supplemental.has(node.id) ? { ...node, supplemental_medicaid: ctx.supplemental.get(node.id) } : node;
+      const second = M.supplementalFlag(h);
+      if (second) add(box, "p", "margin-flag margin-flag-medicaid", second);
+    }
+    const cut = ctx && typeof ctx.cutAmount === "number" ? M.cutLine(node, ctx.cutAmount) : "";
+    if (cut) add(box, "p", "margin-cut", cut);
+    return box;
+  };
+
   // node: the leaf; links: every link of the data file; fields: the card field list
   FS.fillCard = (sheet, node, ctx) => {
     const { data, chart, fields, tokens, idx, ccn } = ctx;
@@ -112,6 +140,11 @@
         a.target = "_blank";
       }
     }
+
+    if (ctx && typeof ctx.cutAmount === "number") {
+      add(body, "p", "cut-amount", `The money above has an estimated ${FS.fmtMoney(ctx.cutAmount, tokens, true)} of supplemental Medicaid taken out, as if the cut were already in place. It does not predict what this hospital will get.`);
+    }
+    FS.marginBlock(body, node, ctx);
 
     // the shared field list, in the token's order
     const order = FS.tok("card.field_order", tokens) || [];

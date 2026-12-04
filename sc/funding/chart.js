@@ -20,10 +20,11 @@
         s = { source: l.source, target: l.target, flow: l.flow, kind: l.kind, program: l.program || null, part: l.part || null,
               part_label: (l.part && FS.partLabels && FS.partLabels[l.part]) || null, value: 0,
               ccns: new Set(), methods: new Set(), notes: new Set(), fy_min: null, fy_max: null, refs: [], system_id: l.system_id || null, parts: 0,
-              amount_text: l.amount_text || null, approximate: false };
+              amount_text: l.amount_text || null, approximate: false, cut: 0 };
         m.set(key, s);
       }
       s.value += l.value;
+      if (l.cut) s.cut += l.cut; // dollars taken out of this band by the cut toggle (P3)
       s.parts += 1;
       if (l.approximate) s.approximate = true;
       if (s.parts > 1) s.amount_text = null; // one source's own words belong to one award only
@@ -329,29 +330,46 @@
     const minLabel = FS.tok("label.min_node_height", tokens);
     const lsize = FS.tok(isPhone ? "label.size_phone" : "label.size", tokens);
     const shortNames = isPhone ? new Map(FS.tok("label.short_phone", tokens) || []) : null;
+    // the profit margins toggle (P2): view.marginInfo is a Map from a hospital's id to {text, loss, kind, node}, set
+    // only while the toggle is on; the labels, marks and spoken names read it, the layout never does
+    const marginOf = (id) => (view.marginInfo && view.marginInfo.get(id)) || null;
+    const marks = [];
     for (const n of graph.nodes) {
       const meta = idx.get(n.id) || { id: n.id, label: n.id, level: "" };
       const h = Math.max(minH, n.y1 - n.y0);
+      const mi = marginOf(n.id);
       const g = el("g", { class: "nd", "data-id": n.id, "data-level": meta.level, tabindex: 0, role: "button",
-        "aria-label": `${meta.label}, ${FS.fmtMoney(n.value, tokens)}` }, gNodes);
+        "aria-label": `${meta.label}, ${FS.fmtMoney(n.value, tokens)}` + (mi ? `, ${mi.text}` : "") +
+          (mi && mi.kind ? `, ${window.SCMargin.markWords[mi.kind]}` : "") + (mi && mi.falls ? `, ${window.SCMargin.markWords.falls}` : "") }, gNodes);
       el("rect", { class: "hit", x: n.x0 - 6, y: n.y0 - 3, width: nodeW + 12, height: h + 6, fill: "transparent" }, g);
       el("rect", { class: "box", x: n.x0, y: n.y0, width: nodeW, height: h, rx: r, fill: FS.nodeColor(meta, tokens) }, g);
       const pitch = h + pad;
       if (pitch >= minLabel) {
         const side = FS.tok(`${sideKey}.${meta.level}`, tokens) || "right";
         const left = side === "left";
-        const x = left ? n.x0 - 6 : n.x1 + 6;
+        const x0 = left ? n.x0 - 6 : n.x1 + 6;
+        // a flagged hospital's small outlined mark sits between its node and its name
+        const markSize = FS.tok("margin.flag.size", tokens);
+        // up to two marks: the report's own (circle or diamond) and, with the cut on, "falls into a loss" (triangle)
+        const markKinds = mi ? [mi.kind, mi.falls ? "falls" : ""].filter(Boolean) : [];
+        const markStep = markSize + FS.tok("margin.flag.gap", tokens);
+        const markW = markKinds.length * markStep;
+        const x = left ? x0 - markW : x0 + markW;
         // a label in the page margin is as wide as the margin allows; inside the chart, the token's limit
         const c = col(n.id);
         const inMargin = (left && c === 0) || (!left && c === levels.length - 1);
         const gap = span / Math.max(1, levels.length - 1) - nodeW; // the space to the next column
-        const room = inMargin ? (left ? margin.left : margin.right) - 10 : gap - 10;
+        const room = (inMargin ? (left ? margin.left : margin.right) - 10 : gap - 10) - markW;
         let chars = Math.max(6, Math.floor(room / (lsize * 0.52)));
         if (!inMargin) chars = Math.min(chars, maxChars);
         const fit = Math.max(1, Math.floor(pitch / (lsize * 1.15)));
-        const valueLine = meta.level !== leaf && fit >= 2; // the amount on a line of its own
-        const showValue = valueLine || !isPhone; // on a phone the amount shows only where it has its own line
+        // with the margin on, a hospital's margin goes on a line of its own when the row is tall enough, else after the
+        // name on the one line (and the amount, which the tooltip and card keep, steps aside)
+        const marginLine = !!mi && fit >= 2;
+        const valueLine = (meta.level !== leaf && fit >= 2) || marginLine; // the amount on a line of its own
+        const showValue = mi && !marginLine ? false : valueLine || !isPhone; // on a phone the amount shows only where it has its own line
         if (showValue && !valueLine) chars = Math.max(6, chars - 8); // leave room for the amount
+        if (mi && !marginLine) chars = Math.max(6, chars - mi.text.length - 1);
         const nameLines = Math.max(1, Math.min(isPhone ? lines : 2, fit - (valueLine ? 1 : 0)));
         const name = (shortNames && shortNames.get(n.id)) || meta.label;
         const parts = nameLines > 1 ? FS.wrap(name, chars, nameLines, tokens) : [FS.shorten(name, chars, tokens)];
@@ -365,11 +383,31 @@
             const v = el("tspan", { class: "val" }, t);
             v.textContent = " " + FS.fmtMoney(n.value, tokens);
           }
+          if (i === parts.length - 1 && mi && !marginLine) {
+            const m = el("tspan", { class: "mg" + (mi.loss ? " loss" : "") }, t);
+            m.textContent = " " + mi.text;
+          }
         });
-        if (valueLine) {
+        if (marginLine) {
+          const l2 = el("tspan", { x, dy: lsize * 1.1 }, t);
+          if (!isPhone) {
+            const v = el("tspan", { class: "val" }, l2);
+            v.textContent = FS.fmtMoney(n.value, tokens) + " · ";
+          }
+          const m = el("tspan", { class: "mg" + (mi.loss ? " loss" : "") }, l2);
+          m.textContent = mi.text;
+        } else if (valueLine) {
           const v = el("tspan", { class: "val", x, dy: lsize * 1.1 }, t);
           v.textContent = FS.fmtMoney(n.value, tokens);
         }
+        markKinds.forEach((kind, i) => {
+          const mk = el("g", { class: "mk mk-" + kind, "data-kind": kind, "data-id": n.id }, g);
+          const tt = el("title", {}, mk);
+          tt.textContent = window.SCMargin.markWords[kind];
+          const off = markSize / 2 + i * markStep;
+          FS.drawMark(mk, kind, left ? x0 - off : x0 + off, y0, markSize, FS.tok("margin.flag.stroke_width", tokens));
+          marks.push({ id: n.id, kind, text: mi.text });
+        });
       }
       nodeEls.push(g);
     }
@@ -380,17 +418,25 @@
     const stack = new Map();
     const labelBoxes = [...svg.querySelectorAll(".lbl")].map((t) => t.getBBox());
     const placed = [];
-    for (const g of grants) {
+    // the cut toggle (P3): view.cutByLeaf is a Map from a hospital's id to the dollars taken out of it; each gets a tag of
+    // its own, placed the way a grant's is, in the cut's purple (token link.cut.color, through the page's --cut)
+    const cutTags = [];
+    if (view.cutByLeaf) {
+      for (const [id, dollars] of view.cutByLeaf) if (dollars > 0 && graph.nodes.some((x) => x.id === id)) cutTags.push({ cutTag: true, target: id, cut: dollars, ci: cutTags.length });
+    }
+    const cutEls = [];
+    for (const g of [...grants, ...cutTags]) {
       const n = byId.get(g.target);
       if (!n) continue;
       const k = stack.get(n.id) || 0;
       stack.set(n.id, k + 1);
       const year = (g.fy_max || "").slice(0, 4);
-      const amt = FS.grantAmount(g, tokens);
-      const lines = isPhone ? [`+${amt} grant`, `fiscal ${year}`] : [`+${amt} grant, fiscal ${year}`];
+      const amt = g.cutTag ? "" : FS.grantAmount(g, tokens);
+      const lines = g.cutTag ? [`−${FS.fmtMoney(g.cut, tokens)} cut`]
+        : isPhone ? [`+${amt} grant`, `fiscal ${year}`] : [`+${amt} grant, fiscal ${year}`];
       const fs = lsize - 1;
-      const t = el("g", { class: "gt", "data-gi": g.gi, tabindex: 0, role: "button",
-        "aria-label": `${lines.join(", ")}, ${(idx.get(g.target) || {}).label}` }, gTags);
+      const t = el("g", { class: g.cutTag ? "gt ct" : "gt", [g.cutTag ? "data-ci" : "data-gi"]: g.cutTag ? g.ci : g.gi, tabindex: 0, role: "button",
+        "aria-label": g.cutTag ? `${lines.join(", ")}, estimated, ${(idx.get(g.target) || {}).label}` : `${lines.join(", ")}, ${(idx.get(g.target) || {}).label}` }, gTags);
       // the text is drawn first so the box is as wide as the text really is
       const tx = el("text", { class: "gt-txt", "font-size": fs }, t);
       const spans = lines.map((s, i) => {
@@ -402,46 +448,69 @@
         || Math.max(...lines.map((s) => s.length)) * fs * 0.56;
       const w = textW + 12;
       const h = lines.length * fs * 1.2 + 6;
-      const x = Math.max(1, n.x0 - 4 - w);
+      let x = Math.max(1, n.x0 - 4 - w);
       // the nearest spot to the node's top edge that covers no label and no other tag: first along the node,
       // then above and below it (a short node, or a phone's narrow columns, may leave no room beside it)
       // (labels get a 3 px margin: a text's drawn box can sit a pixel or two outside its measured one)
       const m = 3;
-      const hits = (yy) => labelBoxes.some((b) => b.x - m < x + w && b.x + b.width + m > x && b.y - m < yy + h && b.y + b.height + m > yy)
-        || placed.some((p) => p.x < x + w && p.x + p.w > x && p.y < yy + h && p.y + p.h > yy);
+      const hits = (yy, xx) => labelBoxes.some((b) => b.x - m < xx + w && b.x + b.width + m > xx && b.y - m < yy + h && b.y + b.height + m > yy)
+        || placed.some((p) => p.x < xx + w && p.x + p.w > xx && p.y < yy + h && p.y + p.h > yy);
       const want = n.y0 + k * (h + 3);
       const top = 1, bottom = Math.max(top, height - h - 1);
       let y = Math.min(Math.max(want, top), bottom);
-      for (let d = 0; d <= height; d += 2) {
+      // a cut tag (many of them, one per hospital) may also use a second and third lane to the left of the first
+      const lanes = g.cutTag ? 3 : 1;
+      const x0 = x;
+      search: for (let d = 0; d <= height; d += 2) {
         const below = want + d, above = want - d;
-        if (below <= bottom && !hits(below)) {
-          y = below;
-          break;
-        }
-        if (d && above >= top && !hits(above)) {
-          y = above;
-          break;
+        for (let lane = 0; lane < lanes; lane++) {
+          const xx = Math.max(1, x0 - lane * (w + 4));
+          if (below <= bottom && !hits(below, xx)) {
+            y = below;
+            x = xx;
+            break search;
+          }
+          if (d && above >= top && !hits(above, xx)) {
+            y = above;
+            x = xx;
+            break search;
+          }
         }
       }
       placed.push({ x, y, w, h });
-      const box = el("rect", { x, y, width: w, height: h, rx: 3, class: "gt-box", stroke: FS.tok("link.grant.color", tokens),
-        "stroke-dasharray": FS.tok("link.grant.dash", tokens), "stroke-width": 1.5 }, t);
-      box.style.strokeOpacity = Math.max(FS.tok("link.grant.opacity", tokens), 0.8);
+      // a grant's tag is dashed in the grant color; a cut's is solid, its color from the page's --cut (both themes)
+      const box = el("rect", { x, y, width: w, height: h, rx: 3, class: "gt-box", stroke: g.cutTag ? null : FS.tok("link.grant.color", tokens),
+        "stroke-dasharray": g.cutTag ? null : FS.tok("link.grant.dash", tokens), "stroke-width": 1.5 }, t);
+      if (!g.cutTag) box.style.strokeOpacity = Math.max(FS.tok("link.grant.opacity", tokens), 0.8);
       t.insertBefore(box, tx);
-      // the dashed line runs from the tag to the nearest point of the node's edge
+      // the line runs from the tag to the nearest point of the node's edge
       const ly = Math.min(Math.max(y + h / 2, n.y0), n.y1);
-      const ln = el("line", { x1: x + w, y1: y + h / 2, x2: n.x0, y2: ly, stroke: FS.tok("link.grant.color", tokens),
-        "stroke-dasharray": FS.tok("link.grant.dash", tokens), "stroke-width": 1.5 }, t);
+      const ln = el("line", { x1: x + w, y1: y + h / 2, x2: n.x0, y2: ly, stroke: g.cutTag ? null : FS.tok("link.grant.color", tokens),
+        "stroke-dasharray": g.cutTag ? null : FS.tok("link.grant.dash", tokens), "stroke-width": 1.5 }, t);
       t.insertBefore(ln, tx);
       tx.setAttribute("x", x + 6);
       tx.setAttribute("y", y + 3 + fs * 0.95);
       for (const sp of spans) sp.setAttribute("x", x + 6);
+      if (g.cutTag) {
+        cutEls.push(t);
+        continue;
+      }
       g.source = { id: g.source };
       g.target = { id: g.target };
       grantEls.push(t);
     }
     const leafCcn = new Map([...FS.ccnLeaf(data)].map(([c, id]) => [id, c]));
-    return { svg, graph, idx, linkEls, nodeEls, summed, width, height, leafCcn, grants, grantEls };
+    return { svg, graph, idx, linkEls, nodeEls, summed, width, height, leafCcn, grants, grantEls, marks, cutTags, cutEls };
+  };
+
+  // A margin mark, outlined and never filled: a circle for "outside" (profit only from money outside patient care), a
+  // diamond for "medicaid" (patient-care profit only because of extra Medicaid). The shape carries the meaning, so no
+  // color is needed to tell them apart; the key and the node's spoken name give the words.
+  FS.drawMark = (parent, kind, cx, cy, size, strokeWidth) => {
+    const r = size / 2;
+    if (kind === "outside") return el("circle", { cx, cy, r, class: "mk-shape", "stroke-width": strokeWidth }, parent);
+    if (kind === "falls") return el("polygon", { points: `${cx - r},${cy - r * 0.8} ${cx + r},${cy - r * 0.8} ${cx},${cy + r}`, class: "mk-shape", "stroke-width": strokeWidth }, parent);
+    return el("polygon", { points: `${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`, class: "mk-shape", "stroke-width": strokeWidth }, parent);
   };
 
   // Highlight the links that touch a node (or one link); everything else dims. null clears.

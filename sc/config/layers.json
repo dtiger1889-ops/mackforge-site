@@ -198,6 +198,19 @@
         ]
       },
       {
+        "line": "#333333",
+        "width": 2.5,
+        "casing": {
+          "color": "#ffffff",
+          "width": 1
+        },
+        "label": "Major highway",
+        "layers": [
+          "major-highways",
+          "major-highways-casing"
+        ]
+      },
+      {
         "line": "#7b2cbf",
         "width": 2,
         "label": "Impacted neighborhoods",
@@ -307,6 +320,131 @@
     "v": "41bcec7507"
   },
   {
+    "id": "major-highways-casing",
+    "title": "Major highways, edge",
+    "source": "openmaptiles",
+    "source_layer": "transportation",
+    "filter": [
+      "all",
+      [
+        "match",
+        [
+          "geometry-type"
+        ],
+        [
+          "LineString",
+          "MultiLineString"
+        ],
+        true,
+        false
+      ],
+      [
+        "match",
+        [
+          "get",
+          "class"
+        ],
+        [
+          "motorway",
+          "trunk"
+        ],
+        true,
+        false
+      ]
+    ],
+    "type": "line",
+    "layout": {
+      "line-join": "round",
+      "line-cap": "round"
+    },
+    "paint": {
+      "line-color": "#ffffff",
+      "line-width": [
+        "interpolate",
+        [
+          "linear"
+        ],
+        [
+          "zoom"
+        ],
+        5,
+        3,
+        6.3,
+        4.5,
+        10,
+        7,
+        14,
+        10
+      ]
+    },
+    "visible": true,
+    "toggle": false
+  },
+  {
+    "id": "major-highways",
+    "title": "Major highways",
+    "source": "openmaptiles",
+    "source_layer": "transportation",
+    "filter": [
+      "all",
+      [
+        "match",
+        [
+          "geometry-type"
+        ],
+        [
+          "LineString",
+          "MultiLineString"
+        ],
+        true,
+        false
+      ],
+      [
+        "match",
+        [
+          "get",
+          "class"
+        ],
+        [
+          "motorway",
+          "trunk"
+        ],
+        true,
+        false
+      ]
+    ],
+    "type": "line",
+    "layout": {
+      "line-join": "round",
+      "line-cap": "round"
+    },
+    "paint": {
+      "line-color": "#333333",
+      "line-width": [
+        "interpolate",
+        [
+          "linear"
+        ],
+        [
+          "zoom"
+        ],
+        5,
+        1.5,
+        6.3,
+        2.5,
+        10,
+        4.5,
+        14,
+        7
+      ]
+    },
+    "visible": true,
+    "also": [
+      "major-highways-casing",
+      "highway-names"
+    ]
+  },
+  {
     "id": "districts",
     "title": "Congressional districts",
     "file": "data/districts.geojson",
@@ -369,7 +507,7 @@
     },
     "visible": false,
     "toggle": false,
-    "v": "6f05518656"
+    "v": "6d18edfe75"
   },
   {
     "id": "border-er",
@@ -397,6 +535,25 @@
       "state": "State"
     },
     "v": "a9c7c52831"
+  },
+  {
+    "id": "closed-rural",
+    "title": "Rural hospitals closed since 2010",
+    "file": "data/closed_hospitals.geojson",
+    "type": "circle",
+    "paint": {
+      "circle-color": "#8c510a",
+      "circle-radius": 5.5,
+      "circle-stroke-color": "#ffffff",
+      "circle-stroke-width": 2
+    },
+    "visible": false,
+    "popup": {
+      "name": "Closed hospital",
+      "town": "Town",
+      "closed_year": "Closed"
+    },
+    "v": "08d1833c0a"
   },
   {
     "id": "hospitals-other",
@@ -531,6 +688,16 @@
         "layers": [
           "whatif-closed"
         ]
+      },
+      {
+        "color": "#8c510a",
+        "ring": "#ffffff",
+        "radius": 5.5,
+        "stroke": 2,
+        "label": "Rural hospital closed since 2010",
+        "layers": [
+          "closed-rural"
+        ]
       }
     ],
     "v": "c51c456dbb"
@@ -574,6 +741,59 @@
     "visible": false,
     "toggle": false,
     "v": "c51c456dbb"
+  },
+  {
+    "id": "highway-names",
+    "title": "Interstate numbers",
+    "source": "openmaptiles",
+    "source_layer": "transportation_name",
+    "minzoom": 6,
+    "filter": [
+      "all",
+      [
+        "==",
+        [
+          "get",
+          "network"
+        ],
+        "us-interstate"
+      ],
+      [
+        "!",
+        [
+          "in",
+          ";",
+          [
+            "get",
+            "ref"
+          ]
+        ]
+      ]
+    ],
+    "type": "symbol",
+    "layout": {
+      "symbol-placement": "line",
+      "text-field": [
+        "concat",
+        "I-",
+        [
+          "get",
+          "ref"
+        ]
+      ],
+      "text-font": [
+        "Noto Sans Bold"
+      ],
+      "text-size": 11,
+      "symbol-spacing": 350
+    },
+    "paint": {
+      "text-color": "#333333",
+      "text-halo-color": "#ffffff",
+      "text-halo-width": 2
+    },
+    "visible": true,
+    "toggle": false
   },
   {
     "id": "hospital-names",
@@ -733,7 +953,7 @@
     },
     "visible": false,
     "toggle": false,
-    "v": "6f05518656"
+    "v": "6d18edfe75"
   },
   {
     "id": "whatif-destinations",
@@ -770,6 +990,6 @@
     },
     "visible": false,
     "toggle": false,
-    "v": "6f05518656"
+    "v": "6d18edfe75"
   }
 ]

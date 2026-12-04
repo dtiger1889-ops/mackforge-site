@@ -83,6 +83,19 @@ h1 { font: 400 var(--type-title)/1.05 var(--font-display, Impact, sans-serif); t
 .seg input:checked + span { background: var(--text); color: var(--bg); font-weight: 600; }
 .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -4px; }
 
+/* the "what if the Medicaid cut were in place" banner (phase 2, P3): the words, then the two-choice stage switch */
+.cutbanner { margin: 0 0 var(--space-m); padding: var(--space-m); max-width: var(--measure); background: var(--panel);
+  border: 1px solid var(--line); border-left: 4px solid var(--cut); border-radius: var(--radius); }
+.cutbanner[hidden], .cutnote[hidden] { display: none; }
+.cutbanner p { margin: 0 0 var(--space-s); font-size: var(--type-body); line-height: 1.5; text-wrap: pretty; }
+.cutbanner .seg { margin-left: 0; display: inline-flex; max-width: 100%; }
+.cutbanner .seg span { padding: 0 var(--space-m); }
+.cutnote { margin: var(--space-m) 0 0; max-width: var(--measure); }
+.cutnote p { margin: 0 0 var(--space-s); text-wrap: pretty; }
+.cutnote .muted { color: var(--muted); font-size: var(--type-small); }
+svg.sk .ct .gt-box { stroke: var(--cut); }
+svg.sk .ct line { stroke: var(--cut); }
+
 /* legend (senators.css .ln-legend) */
 .legend { display: flex; flex-direction: column; gap: var(--space-xs); margin: 0 0 var(--space-s); font-size: var(--type-small); color: var(--muted); }
 .legend ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-m); }
@@ -96,6 +109,12 @@ h1 { font: 400 var(--type-title)/1.05 var(--font-display, Impact, sans-serif); t
 svg.sk { display: block; max-width: 100%; height: auto; overflow: visible; }
 svg.sk .lbl { font-size: var(--label-size); fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
 svg.sk .lbl .val { fill: var(--muted); font-variant-numeric: tabular-nums; }
+svg.sk .lbl .mg { fill: var(--text); font-variant-numeric: tabular-nums; }
+svg.sk .lbl .mg.loss { fill: var(--margin-loss); font-weight: 600; }
+/* the margin marks: outlined, never filled, told apart by shape (circle, diamond) and by the key's words */
+svg .mk-shape { fill: none; stroke: var(--text); stroke-linejoin: round; }
+.legend .lg-marks svg { flex: none; }
+.legend .lg-marks li { align-items: flex-start; max-width: var(--measure); }
 svg.sk .nd { cursor: pointer; outline: none; }
 svg.sk .nd:focus-visible .box, svg.sk .nd.on .box { stroke: var(--text); stroke-width: 1.5px; }
 svg.sk .lk { cursor: pointer; }
@@ -149,6 +168,7 @@ html.phone svg.sk .lbl { font-size: var(--label-size-phone); }
 .sheet-body h3 { font-size: var(--type-label); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: var(--space-l) 0 var(--space-s); font-weight: 600; }
 .sheet-body .sub { color: var(--muted); margin: 0; }
 .sheet-body dl { margin: 0; }
+.sheet-body .margin p { margin: 0 0 var(--space-s); text-wrap: pretty; }
 .sheet-body .mrow, .sheet-body .frow { display: flex; justify-content: space-between; gap: var(--space-m); padding: var(--space-s) 0; border-bottom: 1px solid var(--line); }
 .sheet-body dt { display: flex; align-items: center; gap: var(--space-s); color: var(--text); }
 .sheet-body .frow dt { color: var(--muted); }

@@ -51,6 +51,8 @@
     for (const [k, v] of Object.entries(t)) root.setProperty(`--${k}`, v);
     const nt = FS.tok(dark ? "notice.dark" : "notice.light", tokens) || {};
     for (const [k, v] of Object.entries(nt)) root.setProperty(`--notice-${k}`, v);
+    root.setProperty("--margin-loss", FS.tok(dark ? "margin.loss.dark" : "margin.loss.light", tokens));
+    root.setProperty("--cut", FS.tok(dark ? "link.cut.dark" : "link.cut.color", tokens));
     root.setProperty("--font-ui", FS.tok("fonts.ui", tokens));
     root.setProperty("--font-num", FS.tok("fonts.numbers", tokens));
     root.setProperty("--font-display", FS.tok("fonts.display", tokens));

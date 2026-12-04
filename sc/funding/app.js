@@ -11,6 +11,7 @@
   let pinned = null; // {node} or {link} held by a tap or a key
   let kbd = false;
   let lastWidth = 0;
+  let supplemental = new Map(); // leaf id -> S-10 line 5 in dollars, from the supplemental Medicaid links (for the second mark)
 
   document.addEventListener("keydown", (e) => {
     if (!["Shift", "Control", "Alt", "Meta"].includes(e.key)) kbd = true;
@@ -54,6 +55,7 @@
     for (const f of chart.filters || []) {
       const field = FS.FILTER_FIELDS[f.key];
       if (f.type === "toggle") {
+        if (f.key === "cut" && !(data.cut && (data.cut.stages || []).length)) continue; // no stages in the file, no toggle
         const lab = add(box, "label", "ctl tg");
         const inp = add(lab, "input");
         inp.type = "checkbox";
@@ -61,8 +63,9 @@
         inp.checked = !!st[f.key];
         add(lab, "span", null, f.label);
         inp.addEventListener("change", () => {
-          st[f.key] = inp.checked ? 1 : 0;
-          st.all = 0;
+          // the cut toggle holds a stage id: on opens the first stage (the file lists "fully in place" first, D5)
+          st[f.key] = f.key === "cut" ? (inp.checked ? data.cut.stages[0].id : null) : inp.checked ? 1 : 0;
+          if (!FS.LOOK_KEYS.includes(f.key)) st.all = 0; // the look toggles change the words and sizes, not which hospitals are drawn
           render();
         });
         continue;
@@ -152,6 +155,7 @@
         if (m) add(tip, "p", "tip-method", m + (l.methods.length > 1 ? " The rate differs by fiscal year, and the table shows each one." : ""));
         // a hospital's own note shows only on a band that is that one hospital's money
         if (l.notes && l.notes.length && l.ccns.length === 1) add(tip, "p", "tip-method", l.notes[0]);
+        if (l.cut) add(tip, "p", "tip-method", `This is after the Medicaid cut: ${FS.fmtMoney(l.cut, T())} taken out. ${data.cut.method}`);
         if (l.flow === "grant") {
           const sys = l.system_id && idx.get(l.system_id);
           const t = idx.get(l.target.id) || {};
@@ -179,10 +183,22 @@
     if (n.id === FS.OTHERS) add(tip, "p", "muted", "Tap to show each hospital.");
     else if (meta.level === FS.leafLevel(data)) add(tip, "p", "muted", "Tap for this hospital's details.");
   }
+  // a cut tag: what was taken out, that it is an estimate, how it was worked out and where the figures come from
+  function tipCut(tip, c) {
+    const meta = drawn.idx.get(c.target) || {};
+    const stage = FS.cutStage(data, st.cut);
+    add(tip, "p", "tip-path", meta.label);
+    const p = add(tip, "p", "tip-val");
+    add(p, "span", "num", "−" + FS.fmtMoney(c.cut, T()));
+    kindChip(p, "estimated");
+    add(tip, "p", "tip-method", data.cut.method);
+    if (stage) add(tip, "p", "tip-src", `Statewide figure: ${stage.statewide_cut_text} (${stage.label.toLowerCase()}), from the SC Hospital Association.`);
+  }
   function showTip(target, x, y) {
     const tip = $("#tip");
     tip.textContent = "";
-    if (target.link) tipLink(tip, target.link);
+    if (target.cut) tipCut(tip, target.cut);
+    else if (target.link) tipLink(tip, target.link);
     else tipNode(tip, target.node);
     tip.hidden = false;
     const w = tip.offsetWidth;
@@ -201,6 +217,7 @@
   function hitOf(e) {
     const t = e.target.closest ? e.target.closest(".lk, .nd, .gt") : null;
     if (!t || !drawn) return null;
+    if (t.classList.contains("ct")) return { cut: drawn.cutTags[+t.dataset.ci], el: t };
     if (t.classList.contains("gt")) return { link: drawn.grants[+t.dataset.gi], el: t, grant: true };
     if (t.classList.contains("lk")) return { link: drawn.graph.links[+t.dataset.i], el: t };
     return { node: drawn.graph.nodes.find((n) => n.id === t.dataset.id), el: t };
@@ -247,7 +264,7 @@
   }
 
   // a grant tag lights up the bands into its recipient; a band lights itself; a node follows its money
-  const hl = (h) => FS.highlight(drawn, T(), h.node ? h.node.id : h.grant ? h.link.target.id : null, h.link && !h.grant ? h.link.i : null);
+  const hl = (h) => FS.highlight(drawn, T(), h.node ? h.node.id : h.cut ? h.cut.target : h.grant ? h.link.target.id : null, h.link && !h.grant ? h.link.i : null);
 
   function activate(h, x, y, viaKey) {
     if (!h) {
@@ -278,7 +295,11 @@
     const node = idx.get(id);
     if (!node) return;
     const ccn = drawn && drawn.leafCcn ? drawn.leafCcn.get(id) : new Map([...FS.ccnLeaf(data)].map(([c, i]) => [i, c])).get(id);
-    FS.fillCard($("#sheet"), node, { data, chart, fields, tokens: T(), idx, ccn });
+    // with the cut on the card's money is after the cut, and its margin block adds the "With the cut" line
+    const stage = curStage();
+    const cutAmount = stage && ccn != null && stage.cuts[String(ccn)] ? stage.cuts[String(ccn)] : undefined;
+    const cardData = stage ? { ...data, links: FS.applyCut(data.links, stage, data.levels[0]).links } : data;
+    FS.fillCard($("#sheet"), node, { data: cardData, chart, fields, tokens: T(), idx, ccn, margins: !!st.margins, supplemental, cutAmount });
     FS.openSheet($("#sheet"), focus);
     st.id = id;
     FS.writeState(st, chart);
@@ -394,6 +415,7 @@
       li.appendChild(svg);
       add(li, "span", null, words[k]);
     }
+    if (st.margins) renderMarkKey(box);
   }
 
   function renderChartNotice() {
@@ -444,12 +466,117 @@
     const max = isPhone() ? FS.tok("chart.max_leaf_nodes_phone") : FS.tok("chart.max_leaf_nodes");
     const shownLeaves = new Set([...visible].filter((id) => links.some((l) => l.target === id)));
     const g = st.all ? { links, grouped: [] } : FS.groupLeaves(links, shownLeaves, max, FS.tok("chart.group_small_below"));
-    return { data, chart, visible, links, drawLinks: g.links, grouped: g.grouped, isPhone: isPhone() };
+    // the cut toggle (P3): the stage's cuts come out of the supplemental Medicaid bands after the leaves are chosen and
+    // grouped, so the same hospitals are drawn with it on and off
+    const stage = curStage();
+    let cutByLeaf = null;
+    let cutDrawn = 0;
+    let viewLinks = links;
+    let drawLinks = g.links;
+    if (stage) {
+      const first = data.levels[0];
+      const a = FS.applyCut(links, stage, first);
+      viewLinks = a.links;
+      cutDrawn = a.drawn;
+      drawLinks = FS.applyCut(g.links, stage, first).links;
+      const leafOf = FS.ccnLeaf(data);
+      cutByLeaf = new Map();
+      for (const [ccn, c] of Object.entries(stage.cuts)) {
+        const leafId = leafOf.get(ccn);
+        if (leafId && visible.has(leafId) && !g.grouped.includes(leafId) && links.some((l) => l.part === "supplemental" && String(l.ccn) === ccn)) cutByLeaf.set(leafId, c);
+      }
+    }
+    // the margins toggle: each hospital's label words and mark (null with the toggle off, so nothing else changes)
+    let marginInfo = null;
+    if (st.margins) {
+      marginInfo = new Map();
+      const leafOf = stage ? new Map([...FS.ccnLeaf(data)].map(([c, id]) => [id, c])) : null;
+      for (const n of data.nodes) {
+        if (n.level !== FS.leafLevel(data)) continue;
+        const ccn = leafOf ? leafOf.get(n.id) : null;
+        const mi = FS.marginInfo(n, supplemental, ccn != null && stage.cuts[ccn] ? stage.cuts[ccn] : undefined);
+        if (mi) marginInfo.set(n.id, mi);
+      }
+    }
+    return { data, chart, visible, links: viewLinks, drawLinks, grouped: g.grouped, isPhone: isPhone(), marginInfo, cutByLeaf, cutDrawn, stage };
+  }
+  // the stage the address names, or null (off, or an id the flows file does not hold)
+  const curStage = () => (st && st.cut && data ? FS.cutStage(data, st.cut) : null);
+
+  // The key's entries for the two margin marks, drawn with the same shapes as the chart's, each with its words
+  function renderMarkKey(box) {
+    const ul = add(box, "ul", "lg-marks");
+    for (const kind of curStage() ? ["outside", "medicaid", "falls"] : ["outside", "medicaid"]) {
+      const li = add(ul, "li");
+      li.dataset.kind = kind;
+      const size = FS.tok("margin.flag.size", T());
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("width", String(size + 6));
+      svg.setAttribute("height", String(size + 6));
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("class", "mk");
+      FS.drawMark(svg, kind, (size + 6) / 2, (size + 6) / 2, size, FS.tok("margin.flag.stroke_width", T()));
+      li.appendChild(svg);
+      add(li, "span", null, window.SCMargin.markWords[kind]);
+    }
+  }
+
+  // The banner while the cut is on (with its two-choice stage switch), and the words under the chart: the statewide
+  // figure and the drawn total named separately, the sources, and the hospitals whose cut is not drawn.
+  function renderCut(view) {
+    const banner = $("#cutbanner");
+    const note = $("#cutnote");
+    banner.textContent = "";
+    note.textContent = "";
+    const stage = view.stage;
+    banner.hidden = !stage;
+    note.hidden = !stage;
+    if (!stage) return;
+    const words = chart.cut_words || {};
+    add(banner, "p", null, words.banner);
+    const sw = add(banner, "div", "seg");
+    sw.setAttribute("role", "radiogroup");
+    sw.setAttribute("aria-label", words.switch_label || "Which stage of the cut");
+    for (const s of data.cut.stages) {
+      const lab = add(sw, "label");
+      const inp = add(lab, "input");
+      inp.type = "radio";
+      inp.name = "cut-stage";
+      inp.value = s.id;
+      inp.id = "cs-" + s.id;
+      inp.checked = s.id === stage.id;
+      add(lab, "span", null, s.label);
+      inp.addEventListener("change", () => {
+        if (!inp.checked) return;
+        st.cut = s.id;
+        // the banner is drawn again, so the key that was in use gets the focus back
+        render().then(() => {
+          const again = document.getElementById("cs-" + s.id);
+          if (again && kbd) again.focus({ preventScroll: true });
+        });
+      });
+    }
+    const fill = (text, m) => text.replace(/\{(\w+)\}/g, (_, k) => m[k]);
+    add(note, "p", "cut-under", fill(words.under || "", { statewide: stage.statewide_cut_text, drawn: FS.fmtMoney(view.cutDrawn, T()) }));
+    const fig = add(note, "p", "muted", fill(words.figures || "", { base: stage.base_text }) + " ");
+    for (const [label, url] of [["SC Hospital Association", stage.source_url], ["SC Daily Gazette", stage.base_source_url]]) {
+      if (!url) continue;
+      const a = add(fig, "a", null, label);
+      a.href = url;
+      a.rel = "noopener";
+      a.target = "_blank";
+      fig.appendChild(document.createTextNode(". "));
+    }
+    add(note, "p", "muted", data.cut.method);
+    // hospitals that book their directed payment as other income: named, their cut not drawn
+    const names = data.nodes.filter((n) => n.directed_payment_in_other_income && view.visible.has(n.id)).map((n) => n.label);
+    for (const name of names) add(note, "p", "cut-not-drawn", `${name}. ${words.not_drawn || ""}`);
   }
 
   async function render() {
     document.documentElement.classList.toggle("phone", isPhone());
     const view = currentView();
+    renderCut(view);
     renderHeadline(view.links, view.visible);
     renderLegend(view);
     renderNotes(view.links, view.visible);
@@ -459,11 +586,12 @@
     $("#legend").hidden = isTable;
     pinned = null;
     hideTip();
+    lastCutDrawn = view.cutDrawn;
     drawn = FS.drawChart($("#chart"), { ...view, links: view.drawLinks }, T());
     wireChart(drawn.svg);
     lastWidth = innerWidth;
     if (isTable) {
-      const rows = FS.tableRows(view.links, FS.nodeIndex(data), FS.ccnLeaf(data));
+      const rows = FS.tableRows(view.links, FS.nodeIndex(data), FS.ccnLeaf(data), view.marginInfo);
       tableRows = rows.length;
       await FS.drawTable($("#table"), rows, T(), (leafId, viaKey) => openCard(leafId, viaKey));
     }
@@ -472,12 +600,15 @@
     window.__fs.ready = true;
   }
   let tableRows = 0;
+  let lastCutDrawn = 0; // the cut toggle's drawn total of the last render: the sum of the cuts of the drawn hospitals
 
   async function load() {
     chart = FS.charts.find((c) => c.id === st.chart) || FS.charts[0];
     window.__fs.ready = false;
     ({ data, card: fields } = await FS.loadChart(chart));
     FS.partLabels = (data.meta || {}).part_labels || {};
+    supplemental = FS.supplementalByLeaf(data);
+    if (st.cut && !FS.cutStage(data, st.cut)) st.cut = null; // an address naming a stage the file does not hold is the default view
     $("#title").textContent = chart.title;
     document.title = chart.title;
     renderChartNotice();
@@ -496,7 +627,28 @@
     // every drawn node's amount, as the layout sized it (a test compares these with and without a grant)
     nodeValues: () => (drawn ? Object.fromEntries(drawn.graph.nodes.map((n) => [n.id, n.value])) : {}),
     grantTagCount: () => (drawn ? drawn.grantEls.length : 0),
+    // the margins toggle: each drawn hospital's mark ({id, kind, text}) and every label's margin words, for the probes
+    marginMarks: () => (drawn ? drawn.marks.map((m) => ({ ...m })) : []),
+    marginTexts: () => (drawn ? [...drawn.svg.querySelectorAll(".lbl .mg")].map((e) => e.textContent.trim()) : []),
+    keyMarks: () => [...document.querySelectorAll("#legend .lg-marks li")].map((li) => ({ kind: li.dataset.kind, text: li.textContent.trim() })),
     tableRowCount: () => tableRows,
+    // the cut toggle (P3), for the probes: the stage, whether the banner shows, the drawn total (sum of the hospitals' cuts),
+    // the drawn supplemental Medicaid bands out of the payers (after the cut), the money out of all payers, and each cut tag
+    cut: () => {
+      if (!drawn) return null;
+      const first = data.levels[0];
+      let sup = 0;
+      let all = 0;
+      for (const l of drawn.graph.links) {
+        if ((drawn.idx.get(l.source.id) || {}).level !== first) continue;
+        all += l.value;
+        if (l.part === "supplemental") sup += l.value;
+      }
+      return { stage: curStage() ? curStage().id : null, banner: !$("#cutbanner").hidden, note: !$("#cutnote").hidden, drawnTotal: lastCutDrawn,
+        supplementalDrawn: sup, payerTotal: all, tags: drawn.cutTags.map((t) => ({ id: t.target, cut: t.cut })),
+        tagTexts: drawn.cutEls.map((e) => (e.querySelector("text") || {}).textContent) };
+    },
+    keyTexts: () => [...document.querySelectorAll("#legend .lg-marks li")].map((li) => li.dataset.kind),
     fyText: () => ($("#notes p") || {}).textContent || "",
     styleValue: (name) => {
       if (!drawn) return null;

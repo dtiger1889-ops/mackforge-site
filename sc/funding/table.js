@@ -32,11 +32,21 @@
 
   const HEAD = { source: "From", target: "To", value: "Amount", kind: "Type of figure", part: "Which Medicaid money", fiscal_year_end: "Fiscal year ends", ccn: "Hospital", method: "How it was worked out" };
 
-  FS.tableRows = (links, idx, leafOf) =>
+  // The margins toggle's three columns (token table.margin_columns): the latest-year margin in its label words, then one
+  // column for each mark, each worded on its own (D6).
+  HEAD.margin = "Margin, latest year";
+  HEAD.outside_money = "Profit only from outside money";
+  HEAD.extra_medicaid = "Profit only from extra Medicaid";
+
+  // marginInfo: Map of leaf id -> FS.marginInfo's answer; null when the toggle is off (rows then carry no margin fields)
+  FS.tableRows = (links, idx, leafOf, marginInfo) =>
     links.map((l, i) => {
       const lf = l.ccn != null ? leafOf.get(String(l.ccn)) : null;
       const sys = l.system_id && idx.get(l.system_id);
+      const mi = marginInfo && lf ? marginInfo.get(lf) : null;
       return {
+        ...(marginInfo ? { margin: mi ? mi.text : "", outside_money: mi ? window.SCMargin.outsideCell(mi.node) : "",
+          extra_medicaid: mi ? window.SCMargin.medicaidCell(mi.node) : "" } : {}),
         i,
         source: (idx.get(l.source) || {}).label || l.source,
         target: (idx.get(l.target) || {}).label || l.target,
@@ -52,9 +62,13 @@
       };
     });
 
+  // The column keys a table shows: the token's list, plus the margins toggle's columns when the rows carry them
+  FS.tableColumnKeys = (rows, tokens) => [...(FS.tok("table.columns", tokens) || []),
+    ...(rows.length && "margin" in rows[0] ? FS.tok("table.margin_columns", tokens) || [] : [])];
+
   FS.drawTable = async (host, rows, tokens, onRow) => {
     await loadTabulator();
-    const cols = (FS.tok("table.columns", tokens) || []).map((k) => {
+    const cols = FS.tableColumnKeys(rows, tokens).map((k) => {
       const c = { title: HEAD[k] || k, field: k, headerSort: true, minWidth: 90 };
       if (k === "value") {
         Object.assign(c, { hozAlign: "right", sorter: "number", formatter: (cell) => cell.getRow().getData().value_text || FS.fmtMoney(cell.getValue(), tokens, true), minWidth: 120 });

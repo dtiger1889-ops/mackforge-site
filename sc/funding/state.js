@@ -1,4 +1,4 @@
-// State and the page address: chart, rural, cd, system, type, view, id, all.
+// State and the page address: chart, rural, cd, system, type, margins, view, id, all.
 // `cd` and `rural` mean the same as on the federal data map, so one address works for both.
 // The filtering rules live here too, as plain functions the tests load without a browser.
 (() => {
@@ -9,15 +9,26 @@
   FS.FILTER_FIELDS = { rural: "rural_general_cah", cd: "cd", system: "system_id", type: "facility_type", county: "county_fips" };
   FS.NO_SYSTEM = "none"; // the system filter's value for hospitals that belong to no system
   const VIEWS = ["chart", "table"];
+  // the look toggles: they change how the chart is drawn, never which hospitals it holds, and setting one alone leaves
+  // the default filters as they are
+  FS.LOOK_KEYS = ["margins", "cut"];
 
   FS.readState = (search, charts) => {
     const p = new URLSearchParams(search || "");
     const chart = charts.find((c) => c.id === p.get("chart")) || charts[0];
     const keys = (chart.filters || []).map((f) => f.key);
     const st = { chart: chart.id, view: VIEWS.includes(p.get("view")) ? p.get("view") : "chart", id: null, all: p.get("all") === "1" ? 1 : 0 };
-    const anyFilter = keys.some((k) => p.has(k));
+    // the margins toggle is a look, not a filter: setting it alone leaves the default filters as they are
+    const anyFilter = keys.some((k) => !FS.LOOK_KEYS.includes(k) && p.has(k));
     for (const k of keys) {
-      if (k === "rural") {
+      if (k === "margins") {
+        st.margins = p.get("margins") === "1" ? 1 : 0; // off unless the address says so, whatever the catalog's default_filter
+      } else if (k === "cut") {
+        // the cut toggle (P3): the address names a stage (cut=full); absent means off, whatever the catalog's default_filter.
+        // The page checks the id against the flows file's stages once it has loaded it.
+        const v = p.get("cut");
+        st.cut = v && /^[a-z0-9_]{1,24}$/.test(v) ? v : null;
+      } else if (k === "rural") {
         const d = chart.default_filter && chart.default_filter.rural ? 1 : 0;
         st.rural = p.has("rural") ? (p.get("rural") === "1" ? 1 : 0) : anyFilter ? 0 : d;
       } else {
@@ -36,7 +47,11 @@
     for (const f of chart.filters || []) {
       const v = st[f.key];
       if (f.key === "rural") p.set("rural", v ? "1" : "0");
-      else if (v != null && v !== "") p.set(f.key, v);
+      else if (f.key === "margins") {
+        if (v) p.set("margins", "1"); // written only when on, so the default address stays as it was
+      } else if (f.key === "cut") {
+        if (v) p.set("cut", v);
+      } else if (v != null && v !== "") p.set(f.key, v);
     }
     if (st.view && st.view !== "chart") p.set("view", st.view);
     if (st.id) p.set("id", st.id);
@@ -77,7 +92,70 @@
     return true;
   };
 
-  FS.visibleLeaves = (data, st, chart) => {
+  // The margins toggle (P2). A hospital's S-10 line 5 in dollars, read from its supplemental Medicaid link (the link
+  // from the payer, `part: supplemental`): leaf id -> dollars. A hospital with no such link is not in the map.
+  FS.supplementalByLeaf = (data) => {
+    const idx = FS.nodeIndex(data);
+    const byCcn = FS.ccnLeaf(data);
+    const first = data.levels[0];
+    const m = new Map();
+    for (const l of data.links) {
+      if (l.part !== "supplemental" || l.flow !== "cost_report" || l.ccn == null) continue;
+      if ((idx.get(l.source) || {}).level !== first) continue;
+      const leaf = byCcn.get(String(l.ccn));
+      if (leaf) m.set(leaf, (m.get(leaf) || 0) + l.value);
+    }
+    return m;
+  };
+
+  // What the margins toggle adds to one hospital: the label's few words, whether it names a loss, the mark kind
+  // ("outside", "medicaid" or ""). `sup` is supplementalByLeaf's map. null when the hospital has no margin to show.
+  // `cut` (P3, optional): this hospital's cut in dollars while the cut toggle is on. The words are then the after-cut
+  // margin, `falls` says it goes from profit to loss, and `node` keeps the report's own figures (the marks and the
+  // table's columns describe the report, not the what-if).
+  FS.marginInfo = (node, sup, cut) => {
+    const M = window.SCMargin;
+    if (!M || !node) return null;
+    const h = sup && sup.has(node.id) ? { ...node, supplemental_medicaid: sup.get(node.id) } : node;
+    if (typeof cut === "number" && cut > 0) {
+      const a = M.afterCut(h, cut);
+      if (!a) return null; // net patient revenue minus the cut is zero or less: no margin is printed
+      const g = { ...h, operating_margin: a.operating_margin, total_margin: a.total_margin == null ? null : a.total_margin };
+      const text = M.short(g);
+      if (!text) return null;
+      return { text, loss: M.isLoss(g), kind: M.markKind(h), falls: M.fallsIntoLoss(h, cut), node: h };
+    }
+    const text = M.short(h);
+    if (!text) return null;
+    return { text, loss: M.isLoss(h), kind: M.markKind(h), node: h };
+  };
+
+  // ---- the cut toggle (P3) ----
+  // data.cut (written by flows/cut.py): {method, stages: [{id, label, share, statewide_cut, statewide_cut_text, drawn_total,
+  // cuts: {ccn: dollars}, ...}]}. A stage id the file does not hold is no stage.
+  FS.cutStage = (data, id) => ((data && data.cut && data.cut.stages) || []).find((s) => s.id === id) || null;
+
+  // The links with the stage's cuts taken out: every supplemental link of a hospital with a cut (the band from the payer
+  // and each later step carry the same dollars) loses that hospital's cut, and notes it as `cut`. Returns {links, drawn}:
+  // drawn is the sum of the cuts of the hospitals that have a supplemental link in this list, each once.
+  FS.applyCut = (links, stage, firstLevel) => {
+    if (!stage) return { links, drawn: 0 };
+    const cuts = stage.cuts || {};
+    const seen = new Set();
+    let drawn = 0;
+    const out = links.map((l) => {
+      const c = l.part === "supplemental" && l.flow === "cost_report" && l.ccn != null ? cuts[String(l.ccn)] : 0;
+      if (!c) return l;
+      if (l.source && String(l.source).startsWith(firstLevel + ":") && !seen.has(String(l.ccn))) {
+        seen.add(String(l.ccn));
+        drawn += c;
+      }
+      return { ...l, value: Math.max(0, l.value - c), cut: c };
+    });
+    return { links: out, drawn };
+  };
+
+  FS.visibleLeaves =(data, st, chart) => {
     const leaf = FS.leafLevel(data);
     return new Set(data.nodes.filter((n) => n.level === leaf && FS.leafPasses(n, st, chart)).map((n) => n.id));
   };

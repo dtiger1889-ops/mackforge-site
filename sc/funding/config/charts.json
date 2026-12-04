@@ -9,8 +9,17 @@
       {"key": "rural", "label": "Rural general and critical access hospitals only", "type": "toggle"},
       {"key": "cd", "label": "Congressional district", "type": "select"},
       {"key": "system", "label": "Health system", "type": "select"},
-      {"key": "type", "label": "Hospital type", "type": "select"}
+      {"key": "type", "label": "Hospital type", "type": "select"},
+      {"key": "margins", "label": "Show profit margins", "type": "toggle"},
+      {"key": "cut", "label": "What if the Medicaid cut were in place?", "type": "toggle"}
     ],
+    "cut_words": {
+      "banner": "This shows these hospitals' money with the Medicaid cut taken out, as if it were already in place. It is an estimate from each hospital's last report, and it does not predict what any hospital will get.",
+      "switch_label": "Which stage of the cut",
+      "under": "The statewide cut is {statewide} in Medicaid payments before the hospital tax. This chart takes out {drawn}, measured after the hospital tax. The two differ because the tax hospitals pay would also fall, because some hospitals book these payments where the chart cannot see them, and because the reports cover earlier years.",
+      "not_drawn": "Its directed payment is booked as other income, so its cut is not drawn.",
+      "figures": "The statewide cut is the SC Hospital Association's estimate (January 2026). The {base} in directed payments it is measured against is for the year ending June 2025, from the SC Daily Gazette."
+    },
     "card": "config/hospital_card_fields.json",
     "leaf_noun": "hospitals",
     "headline": {"from": "payer:federal", "label": "of it came from the federal government, including its share of Medicaid, which is estimated."},

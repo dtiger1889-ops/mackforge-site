@@ -1,12 +1,16 @@
 // Base map plus overlays. Every overlay comes from config/layers.json; nothing layer-specific lives here.
 // Pattern from the MapLibre examples: "Display a map", "Add a GeoJSON polygon", "Show and hide layers".
 // Entry keys: id, title, file, type, paint, visible; optional toggle:false (no checkbox), popup:{property:label},
+// source + source_layer (instead of file: draw from that vector source of the base map style, e.g. "openmaptiles"; an
+// entry whose source the style lacks is skipped with a console warning), also (a list of entry ids: the entry's checkbox
+// switches those layers too),
 // filter (a MapLibre filter expression), layout (MapLibre layout properties), minzoom,
 // popup_values ({property: {value: words}}: a popup says the words for that value, e.g. {"cd": {"0": "At-large seat"}}),
 // card (a name: a tap on the layer fires 'layer-card' instead of a popup),
 // legend (a list of items drawn under the entry's checkbox: {color, label, ring?, hollow?, radius?, stroke?} (radius and
 // stroke as the layer's circle-radius and circle-stroke-width draw it), {color, area: true, label} (a shaded area),
-// {line, width?, dash?, cap?, label} (dash: the layer's line-dasharray, [dash, gap] in line widths; cap: its line-cap),
+// {line, width?, dash?, cap?, casing?, label} (dash: the layer's line-dasharray, [dash, gap] in line widths; cap: its
+// line-cap; casing: {color, width}, the edge line under it, drawn as a box-shadow of width px),
 // {size_note}, or {ramp: [colors], ticks: [labels between them], note?}; any item may name other entries it stands
 // for in layers: [ids]),
 // variants (a list of {label, paint, legend?}: radio buttons under the checkbox that swap the paint and legend),
@@ -76,6 +80,10 @@ function legendRow(box, item) {
         sw.className = 'line-swatch';
         sw.style.borderTopWidth = (item.width || 2) + 'px';
         sw.style.borderTopColor = item.line;
+        // a white edge under the line, as the map draws it: the layer's casing line shows (width px) each side of the core
+        if (item.casing && item.casing.color && item.casing.width > 0) {
+          sw.style.boxShadow = '0 0 0 ' + item.casing.width + 'px ' + item.casing.color;
+        }
         if (item.dash) {
           // drawn as MapLibre draws line-dasharray: dash and gap in multiples of the line's width; a round cap (the
           // layer's line-cap, given as cap) adds half a width to each end of a dash, taking it from the gap
@@ -169,11 +177,15 @@ Promise.all([
     layers.forEach(l => {
       // one source per file, shared by every entry that reads it
       // the built site stamps v (the file's content hash), so a saved older copy of the data is never drawn
-      if (!map.getSource(l.file)) map.addSource(l.file, { type: 'geojson', data: l.v ? l.file + '?v=' + l.v : l.file });
+      // an entry with "source" draws from that source of the loaded base map style (and its "source_layer"), no file
+      if (l.source) {
+        if (!map.getSource(l.source)) { console.warn('layer skipped: the base map has no source ' + l.source, l.id); return; }
+      } else if (!map.getSource(l.file)) map.addSource(l.file, { type: 'geojson', data: l.v ? l.file + '?v=' + l.v : l.file });
       const spec = {
-        id: l.id, type: l.type, source: l.file, paint: l.paint,
+        id: l.id, type: l.type, source: l.source || l.file, paint: l.paint,
         layout: Object.assign({}, l.layout || {}, { visibility: l.visible ? 'visible' : 'none' })
       };
+      if (l.source && l.source_layer) spec['source-layer'] = l.source_layer;
       if (l.filter) spec.filter = l.filter;
       if (l.minzoom != null) spec.minzoom = l.minzoom;
       map.addLayer(spec);
@@ -203,6 +215,8 @@ Promise.all([
       box.checked = !!l.visible;
       box.addEventListener('change', () => {
         map.setLayoutProperty(l.id, 'visibility', box.checked ? 'visible' : 'none');
+        // "also": other entries this one box switches (an edge line, the labels); one that was skipped is left alone
+        (l.also || []).forEach(id => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', box.checked ? 'visible' : 'none'); });
         if (keyBox) keyBox.hidden = !box.checked;
       });
       label.append(box, ' ' + l.title);

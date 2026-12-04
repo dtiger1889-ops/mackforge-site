@@ -198,7 +198,7 @@
         ]
       },
       {
-        "line": "#333333",
+        "line": "#2979ff",
         "width": 2.5,
         "casing": {
           "color": "#ffffff",
@@ -419,7 +419,7 @@
       "line-cap": "round"
     },
     "paint": {
-      "line-color": "#333333",
+      "line-color": "#2979ff",
       "line-width": [
         "interpolate",
         [
@@ -788,7 +788,7 @@
       "symbol-spacing": 350
     },
     "paint": {
-      "text-color": "#333333",
+      "text-color": "#2979ff",
       "text-halo-color": "#ffffff",
       "text-halo-width": 2
     },

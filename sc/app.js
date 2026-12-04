@@ -7,6 +7,7 @@
 // filter (a MapLibre filter expression), layout (MapLibre layout properties), minzoom,
 // popup_values ({property: {value: words}}: a popup says the words for that value, e.g. {"cd": {"0": "At-large seat"}}),
 // card (a name: a tap on the layer fires 'layer-card' instead of a popup),
+// no_key (true: background shading that needs no key row, such as the fade outside the state),
 // legend (a list of items drawn under the entry's checkbox: {color, label, ring?, hollow?, radius?, stroke?} (radius and
 // stroke as the layer's circle-radius and circle-stroke-width draw it), {color, area: true, label} (a shaded area),
 // {line, width?, dash?, cap?, casing?, label} (dash: the layer's line-dasharray, [dash, gap] in line widths; cap: its

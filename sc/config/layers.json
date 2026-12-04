@@ -182,14 +182,6 @@
         "label": "No ER within an hour by road"
       },
       {
-        "color": "rgba(242, 243, 240, 0.85)",
-        "area": true,
-        "label": "Outside South Carolina (faded)",
-        "layers": [
-          "outside-sc"
-        ]
-      },
-      {
         "line": "#1f3a5f",
         "width": 2.5,
         "label": "Congressional district line",
@@ -517,6 +509,7 @@
     },
     "visible": true,
     "toggle": false,
+    "no_key": true,
     "v": "24f3311e03"
   },
   {

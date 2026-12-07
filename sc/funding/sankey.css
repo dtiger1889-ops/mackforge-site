@@ -42,7 +42,9 @@ h1 { font: 400 var(--type-title)/1.05 var(--font-display, Impact, sans-serif); t
   margin: 0 0 var(--space-l); text-wrap: balance; }
 /* the way back to the hospital map, under the title: a solid primary button (filled like the selected Chart toggle,
    with an arrow and a drop shadow, as GOV.UK's "Start now" link), 48 px tall; an outline-only box read as a text box */
-.crosslink { margin: calc(var(--space-s) - var(--space-l)) 0 var(--space-m); max-width: var(--measure); }
+/* the same space above the button as below it, at every width */
+h1:has(+ .crosslink) { margin-bottom: 0; }
+.crosslink { margin: var(--space-m) 0; max-width: var(--measure); }
 .map-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 20px; font-weight: 600;
   line-height: 1.2; border: 0; border-radius: var(--radius); background: var(--text); color: var(--panel); text-decoration: none;
   box-shadow: 0 2px 0 rgba(0, 0, 0, .35); cursor: pointer; }

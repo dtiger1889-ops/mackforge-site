@@ -1,7 +1,7 @@
 [
   {
     "id": "hospitals",
-    "title": "Where South Carolina hospitals' money comes from",
+    "title": "South Carolina Hospitals' Funding Sources",
     "flows": "data/hospital_flows.json",
     "levels": ["payer", "program", "system", "hospital"],
     "default_filter": {"rural": 1},

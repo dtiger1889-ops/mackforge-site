@@ -6,6 +6,8 @@
 // switches those layers too),
 // filter (a MapLibre filter expression), layout (MapLibre layout properties), minzoom,
 // popup_values ({property: {value: words}}: a popup says the words for that value, e.g. {"cd": {"0": "At-large seat"}}),
+// popup_after ({property: words}: words added after that property's line in the popup),
+// directions (true: the popup ends with a Directions link to the dot's own point; none when links.json "directions" is empty),
 // card (a name: a tap on the layer fires 'layer-card' instead of a popup),
 // no_key (true: background shading that needs no key row, such as the fade outside the state),
 // legend (a list of items drawn under the entry's checkbox: {color, label, ring?, hollow?, radius?, stroke?} (radius and
@@ -303,12 +305,34 @@ Promise.all([
           return;
         }
         const box = document.createElement('div');
+        const at = hit.geometry && hit.geometry.type === 'Point' ? hit.geometry.coordinates : e.lngLat;
+        const url = l.directions && hit.geometry && hit.geometry.type === 'Point'
+          ? HM.directionsLink({ lon: at[0], lat: at[1] }, (window.HMpage && window.HMpage.links) || {}) : '';
+        const linkTo = (text) => {
+          const a = document.createElement('a');
+          a.className = 'action';
+          a.textContent = text;
+          a.href = url;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          return a;
+        };
+        let linked = false;
         Object.keys(l.popup).forEach((key) => {
           const d = document.createElement('div');
-          d.textContent = HM.popupLine(l, key, hit.properties);
+          const line = HM.popupLine(l, key, hit.properties);
+          const value = key === 'address' && hit.properties ? String(hit.properties.address || '') : '';
+          const i = url && value ? line.indexOf(value) : -1;
+          if (i >= 0) {
+            // the address itself links to directions to the dot's own point
+            d.append(line.slice(0, i), linkTo(value), line.slice(i + value.length));
+            linked = true;
+          } else {
+            d.textContent = line;
+          }
           box.appendChild(d);
         });
-        const at = hit.geometry && hit.geometry.type === 'Point' ? hit.geometry.coordinates : e.lngLat;
+        if (url && !linked) box.appendChild(linkTo('Directions'));
         new maplibregl.Popup().setLngLat(at).setHTML(box.innerHTML).addTo(map);
         return;
       }

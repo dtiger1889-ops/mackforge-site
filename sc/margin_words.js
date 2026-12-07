@@ -138,6 +138,11 @@
     return !!a && a.total_margin !== null && a.total_margin < 0;
   };
   SCMargin.markWords.falls = "Falls into a loss with the Medicaid cut";
+
+  // Table cells for the funding chart's card: one margin in a few words ("29% profit", "5% loss", "about broke even"),
+  // "" when the figure is missing; and whether that cell names a loss (the page colors it and keeps the word).
+  SCMargin.cell = (m) => (has(m) ? say(m) : "");
+  SCMargin.cellLoss = (m) => has(m) && m < 0 && pc(m) > 0;
   SCMargin.cutLine = (h, cut) => {
     const a = SCMargin.afterCut(h, cut);
     if (!a) return "";

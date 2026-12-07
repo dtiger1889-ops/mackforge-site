@@ -76,13 +76,33 @@ window.HM_CARDS = ['hospital'];
     // the what-if button sits right under the name, so a phone's card shows it at its short opening height (the
     // short height ends at the .peek-end: the button when there is one, else the place line)
     const whatif = P.view.whatif && h.er && h.relies_pop > 0;
-    b1.appendChild(el('p', whatif ? null : 'peek-end', h.city + ', ' + h.county + ' County · ' + HM.districtLabel(h.cd)));
+    // then the address of the emergency room; the address itself links to directions to its door (the point the
+    // drive times use), so the card's opening height stays short; the what-if button ends the opening height
+    const addr = HM.hospitalAddressLine(h);
+    const dir = HM.directionsLink(h, P.links);
+    const end = !whatif;
+    if (addr || dir) {
+      const p = el('p', 'addr' + (end ? ' peek-end' : ''), '');
+      const at = addr && dir ? addr.indexOf(h.address) : -1;
+      if (at >= 0) {
+        p.append(addr.slice(0, at));
+        p.appendChild(P.link(h.address, dir, 'action'));
+        p.append(addr.slice(at + h.address.length));
+      } else if (addr) {
+        p.append(addr);
+      } else {
+        p.appendChild(P.link('Directions', dir, 'action'));
+      }
+      b1.appendChild(p);
+    }
     if (whatif) {
       const btn = el('button', 'whatif peek-end', 'What if this hospital closed?');
       btn.type = 'button';
       btn.addEventListener('click', () => P.whatifHospital(h));
       b1.appendChild(btn);
     }
+    b1.appendChild(el('p', addr || dir || whatif ? null : 'peek-end', (addr ? '' : h.city + ', ') + h.county + ' County · ' + HM.districtLabel(h.cd)));
+    if (addr) b1.appendChild(P.src('Address: ' + h.address_source_name + ', ' + h.address_data_date, h.address_source_url));
     // its trauma center level, from the state's published list, in the same block: the card keeps
     // at most six blocks
     const tl = HM.traumaLines(h, P.trauma);

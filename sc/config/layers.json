@@ -645,9 +645,14 @@
     "visible": false,
     "popup": {
       "name": "Hospital",
-      "facility_type": "Kind"
+      "facility_type": "Kind",
+      "address": "Address"
     },
-    "v": "c51c456dbb"
+    "popup_after": {
+      "address": " (no emergency room here)"
+    },
+    "directions": true,
+    "v": "a2712421e3"
   },
   {
     "id": "hospitals-er",
@@ -768,7 +773,7 @@
         ]
       }
     ],
-    "v": "c51c456dbb"
+    "v": "a2712421e3"
   },
   {
     "id": "whatif-closed",
@@ -808,7 +813,7 @@
     },
     "visible": false,
     "toggle": false,
-    "v": "c51c456dbb"
+    "v": "a2712421e3"
   },
   {
     "id": "hospital-names",
@@ -877,7 +882,7 @@
     },
     "visible": true,
     "toggle": false,
-    "v": "c51c456dbb"
+    "v": "a2712421e3"
   },
   {
     "id": "whatif-route-minutes",

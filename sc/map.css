@@ -177,6 +177,9 @@ a.action { display: inline-block; margin: 4px 0; font-weight: 600; color: var(--
 /* on the hospital card the what-if button sits under the place line and ends the card's opening height, so it is
    kept compact (36 px tall, the Close button's height) to leave the map 70% of a phone screen */
 .blk-name .whatif { margin: 2px 0 0; padding: 6px 10px; line-height: 22px; }
+/* Directions ends the address line; the 44 px tap area is padding cancelled by a negative margin, so the line stays
+   one line tall */
+.blk-name .addr a.action { display: inline-block; margin: -12px 0; padding: 12px 6px; }
 /* the map's two ways on, floating on the map just under the top bar, opposite the zoom buttons (lookup.js keeps
    --bar-bottom up to date), so the top bar keeps its height (no jump when a card opens) and an open card keeps the map
    70% of a phone screen: "What if hospitals closed?" (filled, like the Search button, so it reads as a button) and the

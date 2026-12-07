@@ -367,8 +367,8 @@
         ends.append(P.el('span', null, 'Farthest in the state'), P.el('span', null, 'Closest'));
         d.appendChild(ends);
       }
-      if (b.directions) {
-        d.appendChild(P.link('Directions', P.links.directions + b.directions.lat + ',' + b.directions.lon, 'action'));
+      if (b.directions && HM.directionsLink(b.directions, P.links)) {
+        d.appendChild(P.link('Directions', HM.directionsLink(b.directions, P.links), 'action'));
       }
       // the state's own district lookup page (links.json "district_lookup"); empty: no link
       if (b.key === 'district' && HM.districtLink(P.links)) {

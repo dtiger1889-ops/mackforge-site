@@ -78,7 +78,7 @@
   HM.popupLine = (layer, key, props) => {
     const v = props[key];
     const said = ((layer.popup_values || {})[key] || {})[String(v)];
-    return layer.popup[key] + ': ' + (said != null ? said : v);
+    return layer.popup[key] + ': ' + (said != null ? said : v) + ((layer.popup_after || {})[key] || '');
   };
 
   // ---- casual address input: what people actually type into the search box ----
@@ -397,6 +397,15 @@
   // no money link is drawn anywhere.
   HM.fundingLink = (p, links) => (!links.sankey ? '' : p.in_sankey && links.sankey_deep_link
     ? links.sankey + '?id=' + encodeURIComponent(p.id).replace('%3A', ':') : links.sankey);
+
+  // The one place a Directions address is made: the hospital's own point, comma encoded (Google asks for it);
+  // '' when the state's links.json "directions" is empty or the hospital has no point, and then no link is drawn.
+  HM.directionsLink = (h, links) => (!links || !links.directions || h.lat == null || h.lon == null ? ''
+    : links.directions + encodeURIComponent(h.lat + ',' + h.lon));
+
+  // The address line at the top of a hospital card or popup; '' when the hospital has no address.
+  HM.hospitalAddressLine = (h) => (!h.address ? '' : h.er ? 'Emergency room: ' + h.address
+    : 'Address: ' + h.address + ' (no emergency room here)');
 
   // The voting-district lookup page (links.json "district_lookup"); '' when the state has none, and then no link is drawn.
   HM.districtLink = (links) => (links && links.district_lookup) || '';

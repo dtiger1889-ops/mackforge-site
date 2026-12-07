@@ -8,6 +8,7 @@
   let data = null;
   let fields = [];
   let drawn = null;
+  let lastMarginInfo = null; // hospital id -> margin words and flag kinds of the last view, null with the toggle off
   let pinned = null; // {node} or {link} held by a tap or a key
   let kbd = false;
   let lastWidth = 0;
@@ -415,7 +416,6 @@
       li.appendChild(svg);
       add(li, "span", null, words[k]);
     }
-    if (st.margins) renderMarkKey(box);
   }
 
   function renderChartNotice() {
@@ -503,24 +503,6 @@
   // the stage the address names, or null (off, or an id the flows file does not hold)
   const curStage = () => (st && st.cut && data ? FS.cutStage(data, st.cut) : null);
 
-  // The key's entries for the two margin marks, drawn with the same shapes as the chart's, each with its words
-  function renderMarkKey(box) {
-    const ul = add(box, "ul", "lg-marks");
-    for (const kind of curStage() ? ["outside", "medicaid", "falls"] : ["outside", "medicaid"]) {
-      const li = add(ul, "li");
-      li.dataset.kind = kind;
-      const size = FS.tok("margin.flag.size", T());
-      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      svg.setAttribute("width", String(size + 6));
-      svg.setAttribute("height", String(size + 6));
-      svg.setAttribute("aria-hidden", "true");
-      svg.setAttribute("class", "mk");
-      FS.drawMark(svg, kind, (size + 6) / 2, (size + 6) / 2, size, FS.tok("margin.flag.stroke_width", T()));
-      li.appendChild(svg);
-      add(li, "span", null, window.SCMargin.markWords[kind]);
-    }
-  }
-
   // The banner while the cut is on (with its two-choice stage switch), and the words under the chart: the statewide
   // figure and the drawn total named separately, the sources, and the hospitals whose cut is not drawn.
   function renderCut(view) {
@@ -587,7 +569,8 @@
     pinned = null;
     hideTip();
     lastCutDrawn = view.cutDrawn;
-    drawn = FS.drawChart($("#chart"), { ...view, links: view.drawLinks }, T());
+    lastMarginInfo = view.marginInfo;
+    drawn =FS.drawChart($("#chart"), { ...view, links: view.drawLinks }, T());
     wireChart(drawn.svg);
     lastWidth = innerWidth;
     if (isTable) {
@@ -628,7 +611,9 @@
     nodeValues: () => (drawn ? Object.fromEntries(drawn.graph.nodes.map((n) => [n.id, n.value])) : {}),
     grantTagCount: () => (drawn ? drawn.grantEls.length : 0),
     // the margins toggle: each drawn hospital's mark ({id, kind, text}) and every label's margin words, for the probes
-    marginMarks: () => (drawn ? drawn.marks.map((m) => ({ ...m })) : []),
+    // marginMarks: shapes drawn on the chart (none, by design); marginFlags: the flagged hospitals from the data, which the cards still sentence
+    marginMarks: () => (drawn ? [...drawn.svg.querySelectorAll(".mk, .mk-shape, circle, polygon")].map((e) => ({ id: e.dataset.id, tag: e.tagName })) : []),
+    marginFlags: () => (lastMarginInfo ? [...lastMarginInfo].filter(([, m]) => m.kind || m.falls).map(([id, m]) => ({ id, kind: m.kind || "", falls: !!m.falls })) : []),
     marginTexts: () => (drawn ? [...drawn.svg.querySelectorAll(".lbl .mg")].map((e) => e.textContent.trim()) : []),
     keyMarks: () => [...document.querySelectorAll("#legend .lg-marks li")].map((li) => ({ kind: li.dataset.kind, text: li.textContent.trim() })),
     tableRowCount: () => tableRows,
@@ -646,7 +631,7 @@
       }
       return { stage: curStage() ? curStage().id : null, banner: !$("#cutbanner").hidden, note: !$("#cutnote").hidden, drawnTotal: lastCutDrawn,
         supplementalDrawn: sup, payerTotal: all, tags: drawn.cutTags.map((t) => ({ id: t.target, cut: t.cut })),
-        tagTexts: drawn.cutEls.map((e) => (e.querySelector("text") || {}).textContent) };
+        tagTexts: drawn.cutEls.map((e) => (e.querySelector("text") || e).textContent) };
     },
     keyTexts: () => [...document.querySelectorAll("#legend .lg-marks li")].map((li) => li.dataset.kind),
     fyText: () => ($("#notes p") || {}).textContent || "",

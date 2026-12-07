@@ -111,10 +111,7 @@ svg.sk .lbl { font-size: var(--label-size); fill: var(--text); paint-order: stro
 svg.sk .lbl .val { fill: var(--muted); font-variant-numeric: tabular-nums; }
 svg.sk .lbl .mg { fill: var(--text); font-variant-numeric: tabular-nums; }
 svg.sk .lbl .mg.loss { fill: var(--margin-loss); font-weight: 600; }
-/* the margin marks: outlined, never filled, told apart by shape (circle, diamond) and by the key's words */
-svg .mk-shape { fill: none; stroke: var(--text); stroke-linejoin: round; }
-.legend .lg-marks svg { flex: none; }
-.legend .lg-marks li { align-items: flex-start; max-width: var(--measure); }
+svg.sk .lbl .cutv { fill: var(--cut); font-weight: 600; font-variant-numeric: tabular-nums; }
 svg.sk .nd { cursor: pointer; outline: none; }
 svg.sk .nd:focus-visible .box, svg.sk .nd.on .box { stroke: var(--text); stroke-width: 1.5px; }
 svg.sk .lk { cursor: pointer; }
@@ -168,7 +165,6 @@ html.phone svg.sk .lbl { font-size: var(--label-size-phone); }
 .sheet-body h3 { font-size: var(--type-label); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: var(--space-l) 0 var(--space-s); font-weight: 600; }
 .sheet-body .sub { color: var(--muted); margin: 0; }
 .sheet-body dl { margin: 0; }
-.sheet-body .margin p { margin: 0 0 var(--space-s); text-wrap: pretty; }
 .sheet-body .mrow, .sheet-body .frow { display: flex; justify-content: space-between; gap: var(--space-m); padding: var(--space-s) 0; border-bottom: 1px solid var(--line); }
 .sheet-body dt { display: flex; align-items: center; gap: var(--space-s); color: var(--text); }
 .sheet-body .frow dt { color: var(--muted); }
@@ -177,6 +173,16 @@ html.phone svg.sk .lbl { font-size: var(--label-size-phone); }
 .sheet-body .mrow dd { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; column-gap: var(--space-s); }
 .sheet-body .pct { color: var(--muted); min-width: var(--pct-w); text-align: right; }
 .sheet-body .mrow.total dt, .sheet-body .mrow.total .num { font-weight: 600; }
+/* the card's one table layout (FS.cardTable): the Money in rows' look, with column names; numbers right, never wrapped */
+.sheet-body .ctab { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.sheet-body .ctab th, .sheet-body .ctab td { padding: var(--space-s) 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.sheet-body .ctab tbody th { text-align: left; font-weight: 400; color: var(--text); padding-right: var(--space-s); }
+.sheet-body .ctab td { text-align: right; padding-left: var(--space-s); }
+.sheet-body .ctab td.num { white-space: nowrap; }
+.sheet-body .ctab thead th { text-align: right; vertical-align: bottom; font-weight: 600; color: var(--muted); padding-left: var(--space-s); }
+.sheet-body .ctab .sub { display: block; color: var(--muted); font-weight: 400; font-size: var(--type-label); line-height: 1.35; }
+.sheet-body .ctab .grp th { text-align: left; font-weight: 600; color: var(--muted); padding-top: var(--space-m); }
+.sheet-body .ctab .loss { color: var(--margin-loss); font-weight: 600; }
 /* html.phone is set from the token chart.phone_below */
 html.phone .sheet { top: auto; left: 0; width: 100vw; height: var(--sheet-h); border-left: 0; border-top: 1px solid var(--line); }
 html.phone .seg { margin-left: 0; }

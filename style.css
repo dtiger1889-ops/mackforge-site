@@ -146,20 +146,17 @@ footer .brand{color:var(--cream)}
 .hero .eyebrow::before,.guides-intro .eyebrow::before{color:var(--tiger-hi)}
 
 /* Site header. Every page writes <header class="nav"><div class="nav-top">GitHub, wordmark, light/dark</div><nav>text links, SC, share</nav></header>
-   (MAINTAINING.md, "Site header"). Desktop: two pills. The wordmark is the cream pill; GitHub and light/dark are laid into the link pill's grid cell
-   in fixed slots counted from its right end (light/dark last, GitHub just before share), so that pill looks as it did when they were inside it.
+   (MAINTAINING.md, "Site header"). Desktop: two pills. The cream pill is .nav-top itself: GitHub, wordmark, light/dark, left to right, so what is
+   drawn matches the keyboard focus order; the link pill holds the text links, SC and share.
    Phone: the top row is a three-column grid in the cream bar (GitHub | wordmark | light/dark) and the link row sits under it, share last, under light/dark.
    Off-scale values kept from the 2026-10-10 look: 10px between the two pills, 18px/30px link-pill end padding, 6px link-row top and bottom padding,
    20px/22px corner radii, 56px cream bar height. */
-.nav{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;--theme-slot:0px}
-.nav:has(#theme-toggle:not([hidden])){--theme-slot:calc(var(--icon-hit) + var(--space-l))}
-.nav-top{display:contents}
-.nav .brand{grid-area:1/1}
-.nav>nav{grid-area:1/2;gap:var(--space-l);padding-right:calc(var(--nav-pad-end) + var(--theme-slot))}
-.nav-top>.gh,.nav-top>.theme-toggle{grid-area:1/2;justify-self:end;align-self:center;z-index:1}
-.nav-top>.gh{color:#f3efe8;margin-right:calc(1px + var(--nav-pad-end) + var(--theme-slot) + var(--icon-w) + var(--space-l))}
-.nav-top>.theme-toggle{margin-right:calc(1px + var(--nav-pad-end))}
-.nav:has(.nav-top>.gh) .share{margin-left:calc(var(--icon-w) + var(--space-l))}
+.nav{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px}
+.nav-top{grid-area:1/1;display:flex;align-items:center;gap:var(--space-xs);padding:0 var(--space-m);border-radius:28px;background:var(--cream)}
+.nav-top .brand{padding:20px var(--space-s);border-radius:0;background:transparent}
+.nav-top>.gh{color:var(--night)}
+.nav-top>.gh:hover{color:var(--tiger-lo)}
+.nav>nav{grid-area:1/2;gap:var(--space-l);padding-right:var(--nav-pad-end)}
 /* the 40px-wide icons reach the 44px tap size without moving anything */
 .nav .gh,.nav .sc,.nav #share-btn{position:relative}
 .nav .gh::after,.nav .sc::after,.nav #share-btn::after{content:"";position:absolute;inset:0 -2px}

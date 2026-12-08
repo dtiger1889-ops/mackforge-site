@@ -21,6 +21,24 @@ It is plain HTML, CSS, and small scripts, with no framework, served by GitHub Pa
 - `CNAME` tells GitHub Pages which domain to serve.
 - `.nojekyll` tells GitHub Pages to serve the files as they are, without running Jekyll.
 
+## Site header
+
+Every page that loads `style.css` uses the same header markup, in this order:
+
+```html
+<header class="nav">
+  <div class="nav-top">GitHub link (class "gh"), wordmark (class "brand"), light/dark button (id "theme-toggle")</div>
+  <nav aria-label="Main navigation">text links, South Carolina link (class "sc"), share menu (class "share")</nav>
+</header>
+```
+
+- The three root pages write it by hand; `nav()` in `tools/build_guides.py` writes it for the guide pages and, through `tools/build_books.py`, the walkthrough pages. Change all of them together.
+- A page without some of the controls leaves them out (the agent-manager chart page has only the wordmark in its top row); never add an empty placeholder.
+- On screens 900 px wide and narrower the top row is a three-column grid inside the cream bar, so GitHub, the wordmark and the light/dark button line up by structure, and the link row sits underneath with share last, under the light/dark button. The header stacks up to 900 px, wider than the rest of the page's 640 px phone layout, because the one-row header needs about 890 px. On wider screens the wordmark is the cream pill and GitHub and light/dark sit in fixed slots at the right end of the link pill.
+- Keyboard focus follows the markup: top row, then link row. That matches the screen on the stacked header; on the wide header GitHub and light/dark are drawn at the right end of the link pill but still come first in tab order.
+- Spacing in the header comes from the named scale at the top of `style.css` (`--space-*`, `--gutter`, `--icon-hit`, `--icon-w`); a value off the scale has a comment saying why.
+- After changing `style.css`, give it a new cache tag: `style.css?v=` in the three root pages and the chart wrapper, and `ASSET_VERSION` in `tools/build_guides.py`, then rebuild the guide and walkthrough pages.
+
 ## Updating it
 
 The project list is written in `index.html`. Each project has a description, descriptive tags, compatibility labels, and links to its published work. Hintforge is one entry with separate Builder, Reader, and Game guides links.

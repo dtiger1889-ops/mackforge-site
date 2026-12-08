@@ -1,4 +1,9 @@
 (() => {
+  // Footer date: the server's Last-Modified date for this page (the site's last publish). No date is typed into the page,
+  // so with scripts off the footer simply shows none.
+  const updated = document.querySelector('#site-updated');
+  const modified = new Date(document.lastModified);
+  if (updated && !isNaN(modified)) updated.textContent = ' · Updated ' + modified.toLocaleDateString('en-GB', {month: 'long', year: 'numeric'});
   const projects = [...document.querySelectorAll('.project')];
   const row = document.querySelector('.type-filters');
   const buttons = [...row.querySelectorAll('[data-type]')];

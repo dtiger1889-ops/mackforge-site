@@ -280,7 +280,7 @@
     "Endings",
     "Achievements"
    ],
-   "updated": "2026-12-15T06:47:08Z",
+   "updated": "2026-12-15T13:00:28Z",
    "updatedText": "15 December 2026"
   },
   {
@@ -357,6 +357,24 @@
    ],
    "updated": "2026-12-08T05:39:13Z",
    "updatedText": "8 December 2026"
+  },
+  {
+   "repo": "the-witness",
+   "game": "The Witness",
+   "description": "A free hint guide for The Witness (2016) that lets you keep the joy of working things out.",
+   "introFull": "A free hint guide for The Witness (2016) that lets you keep the joy of working things out. You wake on an island full of line puzzles, with no words to explain the rules, and the game trusts you to learn them by looking. Your AI agent answers only from the guide files, and only as much as you ask for.",
+   "url": "https://github.com/hintforge/the-witness",
+   "image": "assets/guides/the-witness.svg",
+   "imageAlt": "The Witness companion status: coverage, how current it is, and spoiler control",
+   "coverage": [
+    "Mechanics",
+    "Zones",
+    "Items",
+    "Puzzles",
+    "Achievements"
+   ],
+   "updated": "2026-12-15T20:13:46Z",
+   "updatedText": "15 December 2026"
   }
  ],
  "framework": [

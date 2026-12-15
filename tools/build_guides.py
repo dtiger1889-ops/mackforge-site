@@ -271,7 +271,7 @@ def guide_page(guide):
 {covers}
 <section class="guide-use" aria-labelledby="use-title"><h2 id="use-title">Use it</h2>
 <p>You need the Hintforge reader in any AI agent that can read files on your computer: <a href="{READER_URL}" target="_blank" rel="noopener noreferrer">get the reader ↗</a>. Then point it at this guide:</p>
-<p class="load-line">Load the {e(guide["game"])} guide from github.com/{ORG}/{e(guide["repo"])}</p>
+<p class="load-line">Load the guide for {e(guide["game"])} from github.com/{ORG}/{e(guide["repo"])}</p>
 <div class="actions"><a class="action" href="{e(guide["url"])}" target="_blank" rel="noopener noreferrer">Open the guide <span aria-hidden="true">↗</span></a></div>
 </section>
 {walkthrough_section(guide)}<p class="guide-updated">Updated {e(guide["updatedText"])}</p>

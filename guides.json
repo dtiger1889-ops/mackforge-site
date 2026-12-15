@@ -95,7 +95,7 @@
     "Optional zones",
     "Achievements"
    ],
-   "updated": "2026-12-09T16:10:32Z",
+   "updated": "2026-12-09T16:31:04Z",
    "updatedText": "9 December 2026"
   },
   {
@@ -262,6 +262,26 @@
    ],
    "updated": "2026-12-08T05:39:04Z",
    "updatedText": "8 December 2026"
+  },
+  {
+   "repo": "prey",
+   "game": "Prey",
+   "description": "A free hint guide for Prey (2017) that keeps the story's turns hidden until you ask.",
+   "introFull": "A free hint guide for Prey (2017) that keeps the story's turns hidden until you ask. Arkane's immersive sim drops you aboard the Talos I space station, overrun by shape-shifting aliens, where nearly every locked door has more than one way through. Your AI agent answers only from the guide files.",
+   "url": "https://github.com/hintforge/prey",
+   "image": "assets/guides/prey.svg",
+   "imageAlt": "Prey companion status: coverage, how current it is, and spoiler control",
+   "coverage": [
+    "Mechanics",
+    "Zones",
+    "Items",
+    "Puzzles",
+    "Npcs",
+    "Endings",
+    "Achievements"
+   ],
+   "updated": "2026-12-15T06:47:08Z",
+   "updatedText": "15 December 2026"
   },
   {
    "repo": "red-dead-redemption-2",

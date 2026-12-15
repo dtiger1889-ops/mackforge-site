@@ -94,7 +94,7 @@
 
   <path d="M90 700 l11 19 h-22 z" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
   <circle cx="90" cy="714" r="1.4" fill="var(--primary)"/>
-  <text class="mono foot" x="118" y="720" font-style="italic">Save reading is hard to spoiler-gate; any leak surfaces there, not in guide answers.</text>
+  <text class="mono foot" x="118" y="720" font-style="italic">Heads-up: reading your save can show spoilers. The guide's answers stay spoiler-safe.</text>
 
   <text class="mono foot" x="78" y="762">github.com/hintforge/fallout-new-vegas</text>
   <text class="mono foot" x="1422" y="762" text-anchor="end">reads only the files you control</text>

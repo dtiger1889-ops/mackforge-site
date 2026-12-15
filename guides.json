@@ -321,6 +321,25 @@
    "updatedText": "8 December 2026"
   },
   {
+   "repo": "subnautica",
+   "game": "Subnautica",
+   "description": "A free hint guide for Subnautica (2018) that keeps the ocean's secrets hidden until you ask.",
+   "introFull": "A free hint guide for Subnautica (2018) that keeps the ocean's secrets hidden until you ask. You crash-land on an alien ocean planet with no map and no quest log, and the game leaves you to work out where to go and what to build next. Your AI agent answers only from the guide files.",
+   "url": "https://github.com/hintforge/subnautica",
+   "image": "assets/guides/subnautica.svg",
+   "imageAlt": "Subnautica companion status: coverage, how current it is, and spoiler control",
+   "coverage": [
+    "Mechanics",
+    "Zones",
+    "Items",
+    "Puzzles",
+    "Optional zones",
+    "Achievements"
+   ],
+   "updated": "2026-12-15T08:35:34Z",
+   "updatedText": "15 December 2026"
+  },
+  {
    "repo": "warhammer-40-000-rogue-trader",
    "game": "Warhammer 40,000: Rogue Trader",
    "description": "A free hint guide for Warhammer 40,000: Rogue Trader, with spoiler levels you control.",

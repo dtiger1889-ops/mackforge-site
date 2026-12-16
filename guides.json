@@ -3,6 +3,27 @@
  "reader": "https://github.com/hintforge/reader",
  "guides": [
   {
+   "repo": "the-alters",
+   "game": "The Alters",
+   "description": "A free hint guide for The Alters (2025), the base game plus the paid expansion The Alters: Last Variable.",
+   "introFull": "A free hint guide for The Alters (2025), the base game plus the paid expansion The Alters: Last Variable. You are stranded on a hostile planet with a mobile base, a short clock and a sun that kills, and the only crew you can get is other versions of yourself. Your AI agent answers only from the guide files, and only as much as you ask for.",
+   "url": "https://github.com/hintforge/the-alters",
+   "image": "assets/guides/the-alters.svg",
+   "imageAlt": "The Alters companion status: coverage, how current it is, and spoiler control",
+   "coverage": [
+    "Mechanics",
+    "Zones",
+    "Items",
+    "Npcs",
+    "Endings",
+    "Paths",
+    "Optional zones",
+    "Achievements"
+   ],
+   "updated": "2026-12-16T00:15:52Z",
+   "updatedText": "16 December 2026"
+  },
+  {
    "repo": "atomic-heart",
    "game": "Atomic Heart",
    "description": "A free hint guide for Atomic Heart, with spoiler levels you control.",
@@ -373,7 +394,7 @@
     "Puzzles",
     "Achievements"
    ],
-   "updated": "2026-12-15T20:39:01Z",
+   "updated": "2026-12-15T20:48:17Z",
    "updatedText": "15 December 2026"
   }
  ],

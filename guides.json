@@ -20,7 +20,7 @@
     "Optional zones",
     "Achievements"
    ],
-   "updated": "2026-12-16T00:15:52Z",
+   "updated": "2026-12-16T00:57:44Z",
    "updatedText": "16 December 2026"
   },
   {
@@ -94,6 +94,28 @@
    ],
    "updated": "2026-11-24T08:25:05Z",
    "updatedText": "24 November 2026"
+  },
+  {
+   "repo": "fallout-3",
+   "game": "Fallout 3",
+   "description": "A free hint guide for Fallout 3 (2008) that lets you keep the joy of finding your own way through the Capital Wasteland.",
+   "introFull": "A free hint guide for Fallout 3 (2008) that lets you keep the joy of finding your own way through the Capital Wasteland. You leave Vault 101 with a Pip-Boy and a long way to walk, and the game rewards the player who wanders. Your AI agent answers only from the guide files, and only as much as you ask for.",
+   "url": "https://github.com/hintforge/fallout-3",
+   "image": "assets/guides/fallout-3.svg",
+   "imageAlt": "Fallout 3 companion status: coverage, how current it is, and spoiler control",
+   "coverage": [
+    "Mechanics",
+    "Zones",
+    "Items",
+    "Puzzles",
+    "Npcs",
+    "Factions",
+    "Reputation",
+    "Optional zones",
+    "Achievements"
+   ],
+   "updated": "2026-12-16T11:41:55Z",
+   "updatedText": "16 December 2026"
   },
   {
    "repo": "fallout-new-vegas",

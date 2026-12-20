@@ -114,7 +114,7 @@
     "Optional zones",
     "Achievements"
    ],
-   "updated": "2026-12-16T11:41:55Z",
+   "updated": "2026-12-16T15:16:53Z",
    "updatedText": "16 December 2026"
   },
   {
@@ -197,6 +197,18 @@
    ],
    "updated": "2026-12-08T05:38:46Z",
    "updatedText": "8 December 2026"
+  },
+  {
+   "repo": "heart-of-the-machine",
+   "game": "Heart of the Machine: a Hintforge companion",
+   "description": "A spoiler-controlled hint guide for Heart of the Machine, for any AI agent that can read files on your computer.",
+   "introFull": "A spoiler-controlled hint guide for Heart of the Machine, for any AI agent that can read files on your computer. It answers from this guide's files, not from memory, and only as far as the spoiler level you set.",
+   "url": "https://github.com/hintforge/heart-of-the-machine",
+   "image": "assets/guides/heart-of-the-machine.png",
+   "imageAlt": "Status card",
+   "coverage": [],
+   "updated": "2026-12-20T04:55:47Z",
+   "updatedText": "20 December 2026"
   },
   {
    "repo": "into-the-breach",

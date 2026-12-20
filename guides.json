@@ -200,14 +200,14 @@
   },
   {
    "repo": "heart-of-the-machine",
-   "game": "Heart of the Machine: a Hintforge companion",
+   "game": "Heart of the Machine",
    "description": "A spoiler-controlled hint guide for Heart of the Machine, for any AI agent that can read files on your computer.",
    "introFull": "A spoiler-controlled hint guide for Heart of the Machine, for any AI agent that can read files on your computer. It answers from this guide's files, not from memory, and only as far as the spoiler level you set.",
    "url": "https://github.com/hintforge/heart-of-the-machine",
    "image": "assets/guides/heart-of-the-machine.png",
    "imageAlt": "Status card",
    "coverage": [],
-   "updated": "2026-12-20T05:07:29Z",
+   "updated": "2026-12-20T07:50:38Z",
    "updatedText": "20 December 2026"
   },
   {

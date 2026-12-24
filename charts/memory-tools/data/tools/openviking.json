@@ -1,0 +1,96 @@
+{
+  "name": "OpenViking",
+  "url": "https://github.com/volcengine/OpenViking",
+  "category": "memory tool",
+  "description": "A memory and context server from ByteDance's Volcengine that stores memories, documents and skills as Markdown in its own file tree, which agents browse and search like folders.",
+  "checked_on": "2026-12-24 (documentation only)",
+  "source_note": "From its own documentation; nothing installed or tested.",
+  "is_baseline": false,
+  "is_authors_own": false,
+  "features": {
+    "installs_as": {
+      "value": "Local or hosted server plus a plugin with hooks and MCP",
+      "mark": "info"
+    },
+    "offline_no_account": {
+      "value": "Partly: no account; needs two AI models, which can run locally",
+      "mark": "partial"
+    },
+    "plain_files": {
+      "value": "Partial: Markdown files, meant to be edited with its own tools",
+      "mark": "partial"
+    },
+    "footprint": {
+      "value": "Medium: local server, vector index and two AI models",
+      "mark": "info"
+    },
+    "claude_code": {
+      "value": "Yes: plugin saves each turn and recalls before each prompt",
+      "mark": "yes"
+    },
+    "codex": {
+      "value": "Yes: same plugin with hooks and MCP",
+      "mark": "yes"
+    },
+    "claude_chat": {
+      "value": "Partial: web or app, if you put your server on public HTTPS",
+      "mark": "partial"
+    },
+    "claude_cowork": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "chatgpt_chat": {
+      "value": "Partial: custom app, if you put your server on public HTTPS",
+      "mark": "partial"
+    },
+    "chatgpt_work": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "os": {
+      "value": "macOS, Linux; Windows installer is in beta",
+      "mark": "info"
+    },
+    "survives_crash": {
+      "value": "Yes: unfinished saves resume after a restart",
+      "mark": "yes"
+    },
+    "survives_compaction": {
+      "value": "Yes: a hook saves before compaction and adds a note after",
+      "mark": "yes"
+    },
+    "undo_delete": {
+      "value": "Delete one memory; undo only from a snapshot saved earlier",
+      "mark": "partial"
+    },
+    "outdated_memory": {
+      "value": "Partial: AI may edit, merge or delete old ones; none marked",
+      "mark": "partial"
+    },
+    "service_failure": {
+      "value": "Unsent turns wait on disk up to 7 days and are sent later",
+      "mark": "partial"
+    },
+    "uninstall": {
+      "value": "Plugin removal commands in its help notes; data not discussed",
+      "mark": "partial"
+    },
+    "benchmark": {
+      "value": "61.5% (range 51.9 to 70.9)",
+      "mark": "info"
+    },
+    "license_cost": {
+      "value": "AGPL-3.0; paid hosted version, first 50 files free",
+      "mark": "info"
+    },
+    "stars": {
+      "value": "44,057 (2026-12-24)",
+      "mark": "info"
+    },
+    "last_release": {
+      "value": "v0.6.0 (2026-12-24)",
+      "mark": "info"
+    }
+  }
+}

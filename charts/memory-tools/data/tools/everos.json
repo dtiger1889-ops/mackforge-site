@@ -1,0 +1,96 @@
+{
+  "name": "EverOS",
+  "url": "https://github.com/EverMind-AI/EverOS",
+  "category": "memory tool",
+  "description": "A local memory server that writes each conversation up as dated Markdown notes and recalls them by meaning, with plugins for Claude Code and Codex and a hosted connector for chat apps.",
+  "checked_on": "2026-12-24 (documentation only)",
+  "source_note": "From its own documentation; nothing installed or tested.",
+  "is_baseline": false,
+  "is_authors_own": false,
+  "features": {
+    "installs_as": {
+      "value": "Local server plus a plugin with hooks, or an MCP server",
+      "mark": "info"
+    },
+    "offline_no_account": {
+      "value": "Partly: no account; needs an AI model key or a local model",
+      "mark": "partial"
+    },
+    "plain_files": {
+      "value": "Yes: dated Markdown notes in ~/.everos/",
+      "mark": "yes"
+    },
+    "footprint": {
+      "value": "Medium: local server, SQLite, search index and an AI model",
+      "mark": "info"
+    },
+    "claude_code": {
+      "value": "Yes: plugin recalls before each prompt and saves each turn",
+      "mark": "yes"
+    },
+    "codex": {
+      "value": "Yes: plugin from its marketplace",
+      "mark": "yes"
+    },
+    "claude_chat": {
+      "value": "Yes: connector to its hosted service, which needs an account",
+      "mark": "yes"
+    },
+    "claude_cowork": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "chatgpt_chat": {
+      "value": "Yes: connector to its hosted service, which needs an account",
+      "mark": "yes"
+    },
+    "chatgpt_work": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "os": {
+      "value": "Windows 11, macOS, Linux; WSL2 also works",
+      "mark": "info"
+    },
+    "survives_crash": {
+      "value": "Partly: unsent turns are resent; a gap or repeat can remain",
+      "mark": "partial"
+    },
+    "survives_compaction": {
+      "value": "Yes: a hook saves before compaction; recall runs each prompt",
+      "mark": "yes"
+    },
+    "undo_delete": {
+      "value": "Delete single memories or a session; whole backup can be restored",
+      "mark": "partial"
+    },
+    "outdated_memory": {
+      "value": "Partial: AI keeps the latest and archives the old; off by default",
+      "mark": "partial"
+    },
+    "service_failure": {
+      "value": "Memory pauses and the agent goes on; the notes stay readable",
+      "mark": "partial"
+    },
+    "uninstall": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "benchmark": {
+      "value": "70.1% (range 61.7 to 77.8)",
+      "mark": "info"
+    },
+    "license_cost": {
+      "value": "Apache-2.0; a hosted version exists",
+      "mark": "info"
+    },
+    "stars": {
+      "value": "14,163 (2026-12-24)",
+      "mark": "info"
+    },
+    "last_release": {
+      "value": "v1.8.0 (2026-11-25)",
+      "mark": "info"
+    }
+  }
+}

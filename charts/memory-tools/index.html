@@ -403,7 +403,7 @@
   <details class="about">
     <summary>About this comparison</summary>
     <p><b>Column order.</b> The Harness Toolbox comes first and is shown by default; it is the author's own project (marked *). The plain Markdown folder is a baseline you can add from the tool list: notes you save yourself and the assistant reads with its normal file tools. The other tools follow by GitHub stars.</p>
-    <p>Every cell comes from the tool's own documentation on the date shown. Nothing here was installed or tested, so a Yes means the docs say so, not that it was tried. <b>Not documented</b> means the docs were checked and don't say, which is not the same as a confirmed <b>No</b>. Footprint is an estimate from the dependencies each tool's docs list. <span id="unknown-note"><b>Unknown</b> means the tool wasn't researched that far.</span></p>
+    <p>Every cell comes from the tool's own documentation on the date shown, except the test score row, which comes from <a href="https://www.reddit.com/r/ClaudeCode/comments/1xlo7l8/" target="_blank" rel="noopener">one Reddit user's published test</a>. Nothing here was installed or tested, so a Yes means the docs say so, not that it was tried. <b>Not documented</b> means the docs were checked and don't say, which is not the same as a confirmed <b>No</b>. Footprint is an estimate from the dependencies each tool's docs list. <span id="unknown-note"><b>Unknown</b> means the tool wasn't researched that far.</span></p>
     <p>Each row's description says how it was checked. Sister chart: <a href="../agent-managers/">agent-manager comparison</a>.</p>
   </details>
   <div class="legend" id="legend"></div>
@@ -495,6 +495,7 @@ function category(key, cell) {
   return v.split(/ \(|;|:|,/)[0].trim() || "Other";
 }
 function filterOptions(f) {
+  if (f.key === "benchmark") return null;   // a score, not a yes/no: nothing useful to pick
   if (f.key === "os") return [["", "Any"], ["os:Windows", "Runs on Windows"], ["os:macOS", "Runs on macOS"], ["os:Linux", "Runs on Linux"]];
   const cells = DATA.tools.map(t => t.features[f.key]);
   const isFact = cells.every(c => c.mark === "info" || c.mark === "unknown");

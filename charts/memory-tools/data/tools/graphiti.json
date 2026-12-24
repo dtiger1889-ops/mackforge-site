@@ -76,6 +76,10 @@
       "value": "Not in its docs (checked 2026-10-09)",
       "mark": "undocumented"
     },
+    "benchmark": {
+      "value": "43.7% (range 33.8 to 53.6)",
+      "mark": "info"
+    },
     "license_cost": {
       "value": "Apache-2.0; Zep sells a hosted version",
       "mark": "info"

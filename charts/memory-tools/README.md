@@ -19,6 +19,13 @@ the docs were checked and are silent, which is not the same as a confirmed **No*
 estimate from the dependencies each tool's docs list, never a measurement. Each row's description
 says where it was checked.
 
+One row is the exception: the test scores come from
+[one Reddit user's published test](https://www.reddit.com/r/ClaudeCode/comments/1xlo7l8/) of ten
+memory tools: 60 questions from 3 conversations, with the same models answering and grading for all.
+Three tools (Hindsight, memsearch and claude-mem) searched with their own embedding model, the other
+seven shared one. Scores that makers publish for their own tools
+use other tests and models, so they are not shown.
+
 ## How to view it
 
 Open `index.html` in a browser, or serve the folder with any static file server, e.g.

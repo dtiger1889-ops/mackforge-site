@@ -1,6 +1,6 @@
 {
-  "snapshot_date": "2026-11-09",
-  "snapshot_note": "Every cell comes from the tool's own documentation on the date shown for that tool. Nothing here was installed or tested.",
+  "snapshot_date": "2026-12-24",
+  "snapshot_note": "Every cell comes from the tool's own documentation on the date shown for that tool, except the test score row, which comes from one user's published test. Nothing here was installed or tested by the author of this chart.",
   "features": [
     {
       "key": "installs_as",
@@ -122,6 +122,13 @@
       "how_checked": "Uninstall section of the docs."
     },
     {
+      "key": "benchmark",
+      "label": "Score in one user's test",
+      "description": "60 questions from 3 conversations (BEAM 100K, Nov 2026): Claude Haiku 5.5 answered from the tool's memory, Claude Opus 5.5 graded. In brackets, the likely range. The tester says places 3 to 8 are not clearly separated. For scale: the whole conversation 69.5%, plain keyword search 55.3%.",
+      "group": "Project",
+      "how_checked": "reddit.com/comments/1xlo7l8. Makers' own scores use other tests, so they are left out."
+    },
+    {
       "key": "license_cost",
       "label": "License / cost",
       "description": "Open-source license, and whether a paid tier or cloud exists.",
@@ -228,6 +235,10 @@
           "value": "No uninstall steps found on pages read",
           "mark": "undocumented"
         },
+        "benchmark": {
+          "value": "Not in this test",
+          "mark": "n/a"
+        },
         "license_cost": {
           "value": "MIT; no paid tier",
           "mark": "info"
@@ -318,6 +329,10 @@
         },
         "uninstall": {
           "value": "Delete the files",
+          "mark": "n/a"
+        },
+        "benchmark": {
+          "value": "Not in this test",
           "mark": "n/a"
         },
         "license_cost": {
@@ -412,6 +427,10 @@
           "value": "No uninstall steps found on pages read",
           "mark": "undocumented"
         },
+        "benchmark": {
+          "value": "51.5% (range 41.2 to 61.4)",
+          "mark": "info"
+        },
         "license_cost": {
           "value": "Apache-2.0; optional paid hosted tier (trial)",
           "mark": "info"
@@ -422,6 +441,102 @@
         },
         "last_release": {
           "value": "v13.35.0 (2026-10-09)",
+          "mark": "info"
+        }
+      }
+    },
+    {
+      "name": "Hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "category": "memory tool",
+      "description": "A memory server that turns conversations into facts, keeps them in a PostgreSQL database and lets an AI model update what it believes as new facts arrive. One installer connects it to Claude Code, Codex and other agents.",
+      "checked_on": "2026-12-24 (documentation only)",
+      "source_note": "From its own documentation; nothing installed or tested.",
+      "is_baseline": false,
+      "is_authors_own": false,
+      "features": {
+        "installs_as": {
+          "value": "Local server plus an installer that adds hooks, MCP and a skill",
+          "mark": "info"
+        },
+        "offline_no_account": {
+          "value": "Partly: no account; needs an AI model, which can run locally",
+          "mark": "partial"
+        },
+        "plain_files": {
+          "value": "No: stored in a PostgreSQL database",
+          "mark": "no"
+        },
+        "footprint": {
+          "value": "Medium: local server, embedded PostgreSQL, local search models",
+          "mark": "info"
+        },
+        "claude_code": {
+          "value": "Yes: hooks save and recall; MCP tools and a skill",
+          "mark": "yes"
+        },
+        "codex": {
+          "value": "Yes: same installer adds hooks and the MCP server",
+          "mark": "yes"
+        },
+        "claude_chat": {
+          "value": "Partial: desktop app by local MCP; web needs your own proxy",
+          "mark": "partial"
+        },
+        "claude_cowork": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "chatgpt_chat": {
+          "value": "Yes: connector to its hosted service, which needs an account",
+          "mark": "yes"
+        },
+        "chatgpt_work": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "os": {
+          "value": "Windows, macOS, Linux",
+          "mark": "info"
+        },
+        "survives_crash": {
+          "value": "Yes: turns already sent are kept if the agent crashes",
+          "mark": "yes"
+        },
+        "survives_compaction": {
+          "value": "Yes: recalls again on the first prompt after compaction",
+          "mark": "yes"
+        },
+        "undo_delete": {
+          "value": "Yes: a retired memory can be restored; delete is by document",
+          "mark": "yes"
+        },
+        "outdated_memory": {
+          "value": "Yes: AI updates its conclusions and keeps the dates of change",
+          "mark": "yes"
+        },
+        "service_failure": {
+          "value": "The agent keeps working, without memory until it is back",
+          "mark": "partial"
+        },
+        "uninstall": {
+          "value": "Its uninstall command removes exactly what install added",
+          "mark": "yes"
+        },
+        "benchmark": {
+          "value": "67.8% (range 58.9 to 75.8)",
+          "mark": "info"
+        },
+        "license_cost": {
+          "value": "MIT; paid hosted version, billed by use, with free credits",
+          "mark": "info"
+        },
+        "stars": {
+          "value": "76,185 (2026-12-24)",
+          "mark": "info"
+        },
+        "last_release": {
+          "value": "v1.4.1 (2026-12-22)",
           "mark": "info"
         }
       }
@@ -503,6 +618,10 @@
         "uninstall": {
           "value": "Plugin removal commands given; stored memories not discussed",
           "mark": "partial"
+        },
+        "benchmark": {
+          "value": "55.6% (range 44.9 to 65.7)",
+          "mark": "info"
         },
         "license_cost": {
           "value": "Apache-2.0; hosted Platform is a paid-tier service",
@@ -596,6 +715,10 @@
           "value": "Not in its docs (checked 2026-10-09)",
           "mark": "undocumented"
         },
+        "benchmark": {
+          "value": "61.0% (range 51.1 to 70.6)",
+          "mark": "info"
+        },
         "license_cost": {
           "value": "MIT; a separate community-hosted service exists",
           "mark": "info"
@@ -606,6 +729,198 @@
         },
         "last_release": {
           "value": "v3.10.0 (2026-09-16)",
+          "mark": "info"
+        }
+      }
+    },
+    {
+      "name": "OpenViking",
+      "url": "https://github.com/volcengine/OpenViking",
+      "category": "memory tool",
+      "description": "A memory and context server from ByteDance's Volcengine that stores memories, documents and skills as Markdown in its own file tree, which agents browse and search like folders.",
+      "checked_on": "2026-12-24 (documentation only)",
+      "source_note": "From its own documentation; nothing installed or tested.",
+      "is_baseline": false,
+      "is_authors_own": false,
+      "features": {
+        "installs_as": {
+          "value": "Local or hosted server plus a plugin with hooks and MCP",
+          "mark": "info"
+        },
+        "offline_no_account": {
+          "value": "Partly: no account; needs two AI models, which can run locally",
+          "mark": "partial"
+        },
+        "plain_files": {
+          "value": "Partial: Markdown files, meant to be edited with its own tools",
+          "mark": "partial"
+        },
+        "footprint": {
+          "value": "Medium: local server, vector index and two AI models",
+          "mark": "info"
+        },
+        "claude_code": {
+          "value": "Yes: plugin saves each turn and recalls before each prompt",
+          "mark": "yes"
+        },
+        "codex": {
+          "value": "Yes: same plugin with hooks and MCP",
+          "mark": "yes"
+        },
+        "claude_chat": {
+          "value": "Partial: web or app, if you put your server on public HTTPS",
+          "mark": "partial"
+        },
+        "claude_cowork": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "chatgpt_chat": {
+          "value": "Partial: custom app, if you put your server on public HTTPS",
+          "mark": "partial"
+        },
+        "chatgpt_work": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "os": {
+          "value": "macOS, Linux; Windows installer is in beta",
+          "mark": "info"
+        },
+        "survives_crash": {
+          "value": "Yes: unfinished saves resume after a restart",
+          "mark": "yes"
+        },
+        "survives_compaction": {
+          "value": "Yes: a hook saves before compaction and adds a note after",
+          "mark": "yes"
+        },
+        "undo_delete": {
+          "value": "Delete one memory; undo only from a snapshot saved earlier",
+          "mark": "partial"
+        },
+        "outdated_memory": {
+          "value": "Partial: AI may edit, merge or delete old ones; none marked",
+          "mark": "partial"
+        },
+        "service_failure": {
+          "value": "Unsent turns wait on disk up to 7 days and are sent later",
+          "mark": "partial"
+        },
+        "uninstall": {
+          "value": "Plugin removal commands in its help notes; data not discussed",
+          "mark": "partial"
+        },
+        "benchmark": {
+          "value": "61.5% (range 51.9 to 70.9)",
+          "mark": "info"
+        },
+        "license_cost": {
+          "value": "AGPL-3.0; paid hosted version, first 50 files free",
+          "mark": "info"
+        },
+        "stars": {
+          "value": "44,057 (2026-12-24)",
+          "mark": "info"
+        },
+        "last_release": {
+          "value": "v0.6.0 (2026-12-24)",
+          "mark": "info"
+        }
+      }
+    },
+    {
+      "name": "Cognee",
+      "url": "https://github.com/topoteretes/cognee",
+      "category": "memory tool",
+      "description": "A memory engine that turns documents and agent sessions into a searchable graph of facts, with plugins that capture and recall for Claude Code and Codex.",
+      "checked_on": "2026-12-24 (documentation only)",
+      "source_note": "From its own documentation; nothing installed or tested.",
+      "is_baseline": false,
+      "is_authors_own": false,
+      "features": {
+        "installs_as": {
+          "value": "Plugin that starts a local server; also a library, CLI and MCP",
+          "mark": "info"
+        },
+        "offline_no_account": {
+          "value": "Partly: no account; AI work uses Claude, your key or local models",
+          "mark": "partial"
+        },
+        "plain_files": {
+          "value": "No: stored in graph, vector and SQL databases",
+          "mark": "no"
+        },
+        "footprint": {
+          "value": "Medium: local Python server with embedded databases",
+          "mark": "info"
+        },
+        "claude_code": {
+          "value": "Yes: hooks save sessions and recall; skills search and forget",
+          "mark": "yes"
+        },
+        "codex": {
+          "value": "Yes: plugin; Codex's hooks feature must be switched on",
+          "mark": "yes"
+        },
+        "claude_chat": {
+          "value": "Partial: named for its MCP server; no chat setup shown",
+          "mark": "partial"
+        },
+        "claude_cowork": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "chatgpt_chat": {
+          "value": "Partial: its changelog names a ChatGPT app; no setup shown",
+          "mark": "partial"
+        },
+        "chatgpt_work": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "os": {
+          "value": "Windows, macOS, Linux",
+          "mark": "info"
+        },
+        "survives_crash": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "survives_compaction": {
+          "value": "Yes: gives its project lessons again after a compaction",
+          "mark": "yes"
+        },
+        "undo_delete": {
+          "value": "Delete one item, session or dataset; no undo documented",
+          "mark": "partial"
+        },
+        "outdated_memory": {
+          "value": "Partial: AI flags clashing facts and shows you the conflict",
+          "mark": "partial"
+        },
+        "service_failure": {
+          "value": "Captures wait in a queue until the server is back",
+          "mark": "partial"
+        },
+        "uninstall": {
+          "value": "Plugin removal commands given; stored memories not discussed",
+          "mark": "partial"
+        },
+        "benchmark": {
+          "value": "62.7% (range 53.1 to 71.4)",
+          "mark": "info"
+        },
+        "license_cost": {
+          "value": "Apache-2.0; paid hosted version exists",
+          "mark": "info"
+        },
+        "stars": {
+          "value": "34,157 (2026-12-24)",
+          "mark": "info"
+        },
+        "last_release": {
+          "value": "v1.6.19 (2026-12-24)",
           "mark": "info"
         }
       }
@@ -687,6 +1002,10 @@
         "uninstall": {
           "value": "Not in its docs (checked 2026-10-09)",
           "mark": "undocumented"
+        },
+        "benchmark": {
+          "value": "43.7% (range 33.8 to 53.6)",
+          "mark": "info"
         },
         "license_cost": {
           "value": "Apache-2.0; Zep sells a hosted version",
@@ -780,6 +1099,10 @@
           "value": "agentmemory remove undoes what setup created",
           "mark": "yes"
         },
+        "benchmark": {
+          "value": "Not in this test",
+          "mark": "n/a"
+        },
         "license_cost": {
           "value": "Apache-2.0; no paid tier found in README",
           "mark": "info"
@@ -872,6 +1195,10 @@
           "value": "bd setup claude --remove removes hooks; data folder separate",
           "mark": "partial"
         },
+        "benchmark": {
+          "value": "Not in this test",
+          "mark": "n/a"
+        },
         "license_cost": {
           "value": "MIT; no paid tier mentioned",
           "mark": "info"
@@ -882,6 +1209,102 @@
         },
         "last_release": {
           "value": "v1.3.1 (2026-09-30)",
+          "mark": "info"
+        }
+      }
+    },
+    {
+      "name": "EverOS",
+      "url": "https://github.com/EverMind-AI/EverOS",
+      "category": "memory tool",
+      "description": "A local memory server that writes each conversation up as dated Markdown notes and recalls them by meaning, with plugins for Claude Code and Codex and a hosted connector for chat apps.",
+      "checked_on": "2026-12-24 (documentation only)",
+      "source_note": "From its own documentation; nothing installed or tested.",
+      "is_baseline": false,
+      "is_authors_own": false,
+      "features": {
+        "installs_as": {
+          "value": "Local server plus a plugin with hooks, or an MCP server",
+          "mark": "info"
+        },
+        "offline_no_account": {
+          "value": "Partly: no account; needs an AI model key or a local model",
+          "mark": "partial"
+        },
+        "plain_files": {
+          "value": "Yes: dated Markdown notes in ~/.everos/",
+          "mark": "yes"
+        },
+        "footprint": {
+          "value": "Medium: local server, SQLite, search index and an AI model",
+          "mark": "info"
+        },
+        "claude_code": {
+          "value": "Yes: plugin recalls before each prompt and saves each turn",
+          "mark": "yes"
+        },
+        "codex": {
+          "value": "Yes: plugin from its marketplace",
+          "mark": "yes"
+        },
+        "claude_chat": {
+          "value": "Yes: connector to its hosted service, which needs an account",
+          "mark": "yes"
+        },
+        "claude_cowork": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "chatgpt_chat": {
+          "value": "Yes: connector to its hosted service, which needs an account",
+          "mark": "yes"
+        },
+        "chatgpt_work": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "os": {
+          "value": "Windows 11, macOS, Linux; WSL2 also works",
+          "mark": "info"
+        },
+        "survives_crash": {
+          "value": "Partly: unsent turns are resent; a gap or repeat can remain",
+          "mark": "partial"
+        },
+        "survives_compaction": {
+          "value": "Yes: a hook saves before compaction; recall runs each prompt",
+          "mark": "yes"
+        },
+        "undo_delete": {
+          "value": "Delete single memories or a session; whole backup can be restored",
+          "mark": "partial"
+        },
+        "outdated_memory": {
+          "value": "Partial: AI keeps the latest and archives the old; off by default",
+          "mark": "partial"
+        },
+        "service_failure": {
+          "value": "Memory pauses and the agent goes on; the notes stay readable",
+          "mark": "partial"
+        },
+        "uninstall": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "benchmark": {
+          "value": "70.1% (range 61.7 to 77.8)",
+          "mark": "info"
+        },
+        "license_cost": {
+          "value": "Apache-2.0; a hosted version exists",
+          "mark": "info"
+        },
+        "stars": {
+          "value": "14,163 (2026-12-24)",
+          "mark": "info"
+        },
+        "last_release": {
+          "value": "v1.8.0 (2026-11-25)",
           "mark": "info"
         }
       }
@@ -964,6 +1387,10 @@
           "value": "ai-memory uninstall --apply removes only what it installed",
           "mark": "yes"
         },
+        "benchmark": {
+          "value": "Not in this test",
+          "mark": "n/a"
+        },
         "license_cost": {
           "value": "MIT; no paid tier (\"not a paid tier\" for auth)",
           "mark": "info"
@@ -974,6 +1401,102 @@
         },
         "last_release": {
           "value": "v2.6.2 (2026-10-08)",
+          "mark": "info"
+        }
+      }
+    },
+    {
+      "name": "Mnemosyne (mnemosyne-oss)",
+      "url": "https://github.com/mnemosyne-oss/mnemosyne",
+      "category": "memory tool",
+      "description": "A Python memory library and MCP server that keeps everything in one SQLite file, built first for Hermes Agent and usable from other agents. Not related to the other Mnemosyne in this table.",
+      "checked_on": "2026-12-24 (documentation only)",
+      "source_note": "From its own documentation; nothing installed or tested.",
+      "is_baseline": false,
+      "is_authors_own": false,
+      "features": {
+        "installs_as": {
+          "value": "Python package: library, CLI and MCP server",
+          "mark": "info"
+        },
+        "offline_no_account": {
+          "value": "Yes with its local embeddings option; no key or account",
+          "mark": "yes"
+        },
+        "plain_files": {
+          "value": "No: one SQLite database; JSON export available",
+          "mark": "no"
+        },
+        "footprint": {
+          "value": "Medium: one database file plus a local embedding model",
+          "mark": "info"
+        },
+        "claude_code": {
+          "value": "Yes: MCP server; you ask it to remember, no hooks",
+          "mark": "yes"
+        },
+        "codex": {
+          "value": "Yes: MCP server; you ask it to remember, no hooks",
+          "mark": "yes"
+        },
+        "claude_chat": {
+          "value": "Desktop app only: local MCP server",
+          "mark": "partial"
+        },
+        "claude_cowork": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "chatgpt_chat": {
+          "value": "Not in its docs: ChatGPT is named only as a model login",
+          "mark": "undocumented"
+        },
+        "chatgpt_work": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "os": {
+          "value": "Windows, macOS, Linux",
+          "mark": "info"
+        },
+        "survives_crash": {
+          "value": "Partly: two optional storage modes can corrupt after a crash",
+          "mark": "partial"
+        },
+        "survives_compaction": {
+          "value": "Recall tools usable mid-session; compaction not mentioned",
+          "mark": "partial"
+        },
+        "undo_delete": {
+          "value": "Delete one memory; a whole backup can be restored",
+          "mark": "partial"
+        },
+        "outdated_memory": {
+          "value": "Partial: fixed rules or by hand; AI check is off by default",
+          "mark": "partial"
+        },
+        "service_failure": {
+          "value": "No separate service: one local database file",
+          "mark": "n/a"
+        },
+        "uninstall": {
+          "value": "Steps given for Hermes Agent only",
+          "mark": "undocumented"
+        },
+        "benchmark": {
+          "value": "Not in this test",
+          "mark": "n/a"
+        },
+        "license_cost": {
+          "value": "MIT; no paid tier mentioned",
+          "mark": "info"
+        },
+        "stars": {
+          "value": "3,859 (2026-12-24)",
+          "mark": "info"
+        },
+        "last_release": {
+          "value": "v4.2.5 (2026-12-21)",
           "mark": "info"
         }
       }
@@ -1056,6 +1579,10 @@
           "value": "beacon endpoint uninstall removes what it installed",
           "mark": "yes"
         },
+        "benchmark": {
+          "value": "Not in this test",
+          "mark": "n/a"
+        },
         "license_cost": {
           "value": "MIT; free locally; cloud memory is $20 a month (Pro)",
           "mark": "info"
@@ -1066,6 +1593,102 @@
         },
         "last_release": {
           "value": "v1.3.59 (2026-11-08)",
+          "mark": "info"
+        }
+      }
+    },
+    {
+      "name": "memsearch",
+      "url": "https://github.com/zilliztech/memsearch",
+      "category": "memory tool",
+      "description": "A plugin from the makers of the Milvus database that writes a short summary of each turn to daily Markdown files and finds them again by meaning, with no background service.",
+      "checked_on": "2026-12-24 (documentation only)",
+      "source_note": "From its own documentation; nothing installed or tested.",
+      "is_baseline": false,
+      "is_authors_own": false,
+      "features": {
+        "installs_as": {
+          "value": "Plugin (hooks and skills); also a CLI and Python library",
+          "mark": "info"
+        },
+        "offline_no_account": {
+          "value": "Partly: no account, local search; summaries use an online model",
+          "mark": "partial"
+        },
+        "plain_files": {
+          "value": "Yes: daily Markdown files in .memsearch/memory/",
+          "mark": "yes"
+        },
+        "footprint": {
+          "value": "Medium: local embedding model plus a search index file",
+          "mark": "info"
+        },
+        "claude_code": {
+          "value": "Yes: hooks save each turn; a skill recalls",
+          "mark": "yes"
+        },
+        "codex": {
+          "value": "Yes: hooks and skills through its install script",
+          "mark": "yes"
+        },
+        "claude_chat": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "claude_cowork": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "chatgpt_chat": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "chatgpt_work": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "os": {
+          "value": "macOS, Linux; Windows via WSL2 (native is best-effort)",
+          "mark": "info"
+        },
+        "survives_crash": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "survives_compaction": {
+          "value": "Recall usable mid-session; compaction not mentioned",
+          "mark": "partial"
+        },
+        "undo_delete": {
+          "value": "By hand: edit or delete an entry in its file; no undo",
+          "mark": "partial"
+        },
+        "outdated_memory": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "service_failure": {
+          "value": "No service; the files stay, and a broken index can be rebuilt",
+          "mark": "n/a"
+        },
+        "uninstall": {
+          "value": "Plugin removal command given; your memory files stay",
+          "mark": "yes"
+        },
+        "benchmark": {
+          "value": "61.8% (range 52.7 to 70.8)",
+          "mark": "info"
+        },
+        "license_cost": {
+          "value": "MIT; optional hosted database (Zilliz Cloud) with a free tier",
+          "mark": "info"
+        },
+        "stars": {
+          "value": "3,105 (2026-12-24)",
+          "mark": "info"
+        },
+        "last_release": {
+          "value": "v0.4.31 (2026-12-24)",
           "mark": "info"
         }
       }
@@ -1147,6 +1770,10 @@
         "uninstall": {
           "value": "Not in its docs (checked 2026-10-09)",
           "mark": "undocumented"
+        },
+        "benchmark": {
+          "value": "Not in this test",
+          "mark": "n/a"
         },
         "license_cost": {
           "value": "MIT; sponsor link only",
@@ -1240,6 +1867,10 @@
           "value": "Not in its docs (checked 2026-10-09)",
           "mark": "undocumented"
         },
+        "benchmark": {
+          "value": "Not in this test",
+          "mark": "n/a"
+        },
         "license_cost": {
           "value": "AGPL-3.0 per README; GitHub shows no detected license",
           "mark": "info"
@@ -1332,6 +1963,10 @@
           "value": "Not in its docs (checked 2026-10-09)",
           "mark": "undocumented"
         },
+        "benchmark": {
+          "value": "Not in this test",
+          "mark": "n/a"
+        },
         "license_cost": {
           "value": "Apache-2.0; no paid tier mentioned",
           "mark": "info"
@@ -1342,6 +1977,102 @@
         },
         "last_release": {
           "value": "v0.0.8 (2026-09-21)",
+          "mark": "info"
+        }
+      }
+    },
+    {
+      "name": "Long-Term Memory Structure (ltms)",
+      "url": "https://github.com/long-term-memory-structure/long-term-memory-structure",
+      "category": "memory tool",
+      "description": "A command-line tool that indexes and searches the session logs Claude Code already keeps, across compactions, and can copy them somewhere safe before Claude Code's 30-day clean-up.",
+      "checked_on": "2026-12-24 (documentation only)",
+      "source_note": "From its own documentation; nothing installed or tested.",
+      "is_baseline": false,
+      "is_authors_own": false,
+      "features": {
+        "installs_as": {
+          "value": "CLI (npm) plus a skill; optional hook that keeps log copies",
+          "mark": "info"
+        },
+        "offline_no_account": {
+          "value": "Yes once installed: no network, key or account",
+          "mark": "yes"
+        },
+        "plain_files": {
+          "value": "Partial: reads Claude Code's own text logs, not notes to edit",
+          "mark": "partial"
+        },
+        "footprint": {
+          "value": "Tiny: one Node.js command, no service or database",
+          "mark": "info"
+        },
+        "claude_code": {
+          "value": "Yes, built for it: a skill teaches Claude to search old sessions",
+          "mark": "yes"
+        },
+        "codex": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "claude_chat": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "claude_cowork": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "chatgpt_chat": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "chatgpt_work": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "os": {
+          "value": "Windows, macOS, Linux",
+          "mark": "info"
+        },
+        "survives_crash": {
+          "value": "Yes: a copy cut off midway is recovered by the next run",
+          "mark": "yes"
+        },
+        "survives_compaction": {
+          "value": "Yes, its main job: finds what compaction left out",
+          "mark": "yes"
+        },
+        "undo_delete": {
+          "value": "Older versions of copied logs are kept; no undo command",
+          "mark": "partial"
+        },
+        "outdated_memory": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "service_failure": {
+          "value": "No background service; runs per command",
+          "mark": "n/a"
+        },
+        "uninstall": {
+          "value": "Not in its docs (checked 2026-12-24)",
+          "mark": "undocumented"
+        },
+        "benchmark": {
+          "value": "Not in this test",
+          "mark": "n/a"
+        },
+        "license_cost": {
+          "value": "MIT; no paid tier mentioned",
+          "mark": "info"
+        },
+        "stars": {
+          "value": "5 (2026-12-24)",
+          "mark": "info"
+        },
+        "last_release": {
+          "value": "v0.3.2 (2026-12-14)",
           "mark": "info"
         }
       }
@@ -1423,6 +2154,10 @@
         "uninstall": {
           "value": "ix setup <agent> --remove; backend data left alone",
           "mark": "partial"
+        },
+        "benchmark": {
+          "value": "Not in this test",
+          "mark": "n/a"
         },
         "license_cost": {
           "value": "MIT; no paid tier mentioned",

@@ -1,0 +1,96 @@
+{
+  "name": "Mnemosyne (mnemosyne-oss)",
+  "url": "https://github.com/mnemosyne-oss/mnemosyne",
+  "category": "memory tool",
+  "description": "A Python memory library and MCP server that keeps everything in one SQLite file, built first for Hermes Agent and usable from other agents. Not related to the other Mnemosyne in this table.",
+  "checked_on": "2026-12-24 (documentation only)",
+  "source_note": "From its own documentation; nothing installed or tested.",
+  "is_baseline": false,
+  "is_authors_own": false,
+  "features": {
+    "installs_as": {
+      "value": "Python package: library, CLI and MCP server",
+      "mark": "info"
+    },
+    "offline_no_account": {
+      "value": "Yes with its local embeddings option; no key or account",
+      "mark": "yes"
+    },
+    "plain_files": {
+      "value": "No: one SQLite database; JSON export available",
+      "mark": "no"
+    },
+    "footprint": {
+      "value": "Medium: one database file plus a local embedding model",
+      "mark": "info"
+    },
+    "claude_code": {
+      "value": "Yes: MCP server; you ask it to remember, no hooks",
+      "mark": "yes"
+    },
+    "codex": {
+      "value": "Yes: MCP server; you ask it to remember, no hooks",
+      "mark": "yes"
+    },
+    "claude_chat": {
+      "value": "Desktop app only: local MCP server",
+      "mark": "partial"
+    },
+    "claude_cowork": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "chatgpt_chat": {
+      "value": "Not in its docs: ChatGPT is named only as a model login",
+      "mark": "undocumented"
+    },
+    "chatgpt_work": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "os": {
+      "value": "Windows, macOS, Linux",
+      "mark": "info"
+    },
+    "survives_crash": {
+      "value": "Partly: two optional storage modes can corrupt after a crash",
+      "mark": "partial"
+    },
+    "survives_compaction": {
+      "value": "Recall tools usable mid-session; compaction not mentioned",
+      "mark": "partial"
+    },
+    "undo_delete": {
+      "value": "Delete one memory; a whole backup can be restored",
+      "mark": "partial"
+    },
+    "outdated_memory": {
+      "value": "Partial: fixed rules or by hand; AI check is off by default",
+      "mark": "partial"
+    },
+    "service_failure": {
+      "value": "No separate service: one local database file",
+      "mark": "n/a"
+    },
+    "uninstall": {
+      "value": "Steps given for Hermes Agent only",
+      "mark": "undocumented"
+    },
+    "benchmark": {
+      "value": "Not in this test",
+      "mark": "n/a"
+    },
+    "license_cost": {
+      "value": "MIT; no paid tier mentioned",
+      "mark": "info"
+    },
+    "stars": {
+      "value": "3,859 (2026-12-24)",
+      "mark": "info"
+    },
+    "last_release": {
+      "value": "v4.2.5 (2026-12-21)",
+      "mark": "info"
+    }
+  }
+}

@@ -76,6 +76,10 @@
       "value": "agentmemory remove undoes what setup created",
       "mark": "yes"
     },
+    "benchmark": {
+      "value": "Not in this test",
+      "mark": "n/a"
+    },
     "license_cost": {
       "value": "Apache-2.0; no paid tier found in README",
       "mark": "info"

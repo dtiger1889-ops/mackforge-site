@@ -76,6 +76,10 @@
       "value": "bd setup claude --remove removes hooks; data folder separate",
       "mark": "partial"
     },
+    "benchmark": {
+      "value": "Not in this test",
+      "mark": "n/a"
+    },
     "license_cost": {
       "value": "MIT; no paid tier mentioned",
       "mark": "info"

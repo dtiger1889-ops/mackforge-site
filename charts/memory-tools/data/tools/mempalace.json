@@ -76,6 +76,10 @@
       "value": "Not in its docs (checked 2026-10-09)",
       "mark": "undocumented"
     },
+    "benchmark": {
+      "value": "61.0% (range 51.1 to 70.6)",
+      "mark": "info"
+    },
     "license_cost": {
       "value": "MIT; a separate community-hosted service exists",
       "mark": "info"

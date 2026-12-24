@@ -76,6 +76,10 @@
       "value": "No uninstall steps found on pages read",
       "mark": "undocumented"
     },
+    "benchmark": {
+      "value": "51.5% (range 41.2 to 61.4)",
+      "mark": "info"
+    },
     "license_cost": {
       "value": "Apache-2.0; optional paid hosted tier (trial)",
       "mark": "info"

@@ -76,6 +76,10 @@
       "value": "beacon endpoint uninstall removes what it installed",
       "mark": "yes"
     },
+    "benchmark": {
+      "value": "Not in this test",
+      "mark": "n/a"
+    },
     "license_cost": {
       "value": "MIT; free locally; cloud memory is $20 a month (Pro)",
       "mark": "info"

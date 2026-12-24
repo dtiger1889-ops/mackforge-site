@@ -1,0 +1,96 @@
+{
+  "name": "memsearch",
+  "url": "https://github.com/zilliztech/memsearch",
+  "category": "memory tool",
+  "description": "A plugin from the makers of the Milvus database that writes a short summary of each turn to daily Markdown files and finds them again by meaning, with no background service.",
+  "checked_on": "2026-12-24 (documentation only)",
+  "source_note": "From its own documentation; nothing installed or tested.",
+  "is_baseline": false,
+  "is_authors_own": false,
+  "features": {
+    "installs_as": {
+      "value": "Plugin (hooks and skills); also a CLI and Python library",
+      "mark": "info"
+    },
+    "offline_no_account": {
+      "value": "Partly: no account, local search; summaries use an online model",
+      "mark": "partial"
+    },
+    "plain_files": {
+      "value": "Yes: daily Markdown files in .memsearch/memory/",
+      "mark": "yes"
+    },
+    "footprint": {
+      "value": "Medium: local embedding model plus a search index file",
+      "mark": "info"
+    },
+    "claude_code": {
+      "value": "Yes: hooks save each turn; a skill recalls",
+      "mark": "yes"
+    },
+    "codex": {
+      "value": "Yes: hooks and skills through its install script",
+      "mark": "yes"
+    },
+    "claude_chat": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "claude_cowork": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "chatgpt_chat": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "chatgpt_work": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "os": {
+      "value": "macOS, Linux; Windows via WSL2 (native is best-effort)",
+      "mark": "info"
+    },
+    "survives_crash": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "survives_compaction": {
+      "value": "Recall usable mid-session; compaction not mentioned",
+      "mark": "partial"
+    },
+    "undo_delete": {
+      "value": "By hand: edit or delete an entry in its file; no undo",
+      "mark": "partial"
+    },
+    "outdated_memory": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "service_failure": {
+      "value": "No service; the files stay, and a broken index can be rebuilt",
+      "mark": "n/a"
+    },
+    "uninstall": {
+      "value": "Plugin removal command given; your memory files stay",
+      "mark": "yes"
+    },
+    "benchmark": {
+      "value": "61.8% (range 52.7 to 70.8)",
+      "mark": "info"
+    },
+    "license_cost": {
+      "value": "MIT; optional hosted database (Zilliz Cloud) with a free tier",
+      "mark": "info"
+    },
+    "stars": {
+      "value": "3,105 (2026-12-24)",
+      "mark": "info"
+    },
+    "last_release": {
+      "value": "v0.4.31 (2026-12-24)",
+      "mark": "info"
+    }
+  }
+}

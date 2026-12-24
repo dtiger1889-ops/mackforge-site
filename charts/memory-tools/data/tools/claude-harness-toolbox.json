@@ -76,6 +76,10 @@
       "value": "No uninstall steps found on pages read",
       "mark": "undocumented"
     },
+    "benchmark": {
+      "value": "Not in this test",
+      "mark": "n/a"
+    },
     "license_cost": {
       "value": "MIT; no paid tier",
       "mark": "info"

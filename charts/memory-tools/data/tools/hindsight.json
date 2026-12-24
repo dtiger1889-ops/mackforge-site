@@ -1,0 +1,96 @@
+{
+  "name": "Hindsight",
+  "url": "https://github.com/hindsightai/hindsight",
+  "category": "memory tool",
+  "description": "A memory server that turns conversations into facts, keeps them in a PostgreSQL database and lets an AI model update what it believes as new facts arrive. One installer connects it to Claude Code, Codex and other agents.",
+  "checked_on": "2026-12-24 (documentation only)",
+  "source_note": "From its own documentation; nothing installed or tested.",
+  "is_baseline": false,
+  "is_authors_own": false,
+  "features": {
+    "installs_as": {
+      "value": "Local server plus an installer that adds hooks, MCP and a skill",
+      "mark": "info"
+    },
+    "offline_no_account": {
+      "value": "Partly: no account; needs an AI model, which can run locally",
+      "mark": "partial"
+    },
+    "plain_files": {
+      "value": "No: stored in a PostgreSQL database",
+      "mark": "no"
+    },
+    "footprint": {
+      "value": "Medium: local server, embedded PostgreSQL, local search models",
+      "mark": "info"
+    },
+    "claude_code": {
+      "value": "Yes: hooks save and recall; MCP tools and a skill",
+      "mark": "yes"
+    },
+    "codex": {
+      "value": "Yes: same installer adds hooks and the MCP server",
+      "mark": "yes"
+    },
+    "claude_chat": {
+      "value": "Partial: desktop app by local MCP; web needs your own proxy",
+      "mark": "partial"
+    },
+    "claude_cowork": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "chatgpt_chat": {
+      "value": "Yes: connector to its hosted service, which needs an account",
+      "mark": "yes"
+    },
+    "chatgpt_work": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "os": {
+      "value": "Windows, macOS, Linux",
+      "mark": "info"
+    },
+    "survives_crash": {
+      "value": "Yes: turns already sent are kept if the agent crashes",
+      "mark": "yes"
+    },
+    "survives_compaction": {
+      "value": "Yes: recalls again on the first prompt after compaction",
+      "mark": "yes"
+    },
+    "undo_delete": {
+      "value": "Yes: a retired memory can be restored; delete is by document",
+      "mark": "yes"
+    },
+    "outdated_memory": {
+      "value": "Yes: AI updates its conclusions and keeps the dates of change",
+      "mark": "yes"
+    },
+    "service_failure": {
+      "value": "The agent keeps working, without memory until it is back",
+      "mark": "partial"
+    },
+    "uninstall": {
+      "value": "Its uninstall command removes exactly what install added",
+      "mark": "yes"
+    },
+    "benchmark": {
+      "value": "67.8% (range 58.9 to 75.8)",
+      "mark": "info"
+    },
+    "license_cost": {
+      "value": "MIT; paid hosted version, billed by use, with free credits",
+      "mark": "info"
+    },
+    "stars": {
+      "value": "76,185 (2026-12-24)",
+      "mark": "info"
+    },
+    "last_release": {
+      "value": "v1.4.1 (2026-12-22)",
+      "mark": "info"
+    }
+  }
+}

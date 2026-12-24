@@ -76,6 +76,10 @@
       "value": "Delete the files",
       "mark": "n/a"
     },
+    "benchmark": {
+      "value": "Not in this test",
+      "mark": "n/a"
+    },
     "license_cost": {
       "value": "Free: no product to license",
       "mark": "info"

@@ -76,6 +76,10 @@
       "value": "Plugin removal commands given; stored memories not discussed",
       "mark": "partial"
     },
+    "benchmark": {
+      "value": "55.6% (range 44.9 to 65.7)",
+      "mark": "info"
+    },
     "license_cost": {
       "value": "Apache-2.0; hosted Platform is a paid-tier service",
       "mark": "info"

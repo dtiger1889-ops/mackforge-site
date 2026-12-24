@@ -76,6 +76,10 @@
       "value": "Not in its docs (checked 2026-10-09)",
       "mark": "undocumented"
     },
+    "benchmark": {
+      "value": "Not in this test",
+      "mark": "n/a"
+    },
     "license_cost": {
       "value": "Apache-2.0; no paid tier mentioned",
       "mark": "info"

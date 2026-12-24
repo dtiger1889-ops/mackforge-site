@@ -1,0 +1,96 @@
+{
+  "name": "Cognee",
+  "url": "https://github.com/topoteretes/cognee",
+  "category": "memory tool",
+  "description": "A memory engine that turns documents and agent sessions into a searchable graph of facts, with plugins that capture and recall for Claude Code and Codex.",
+  "checked_on": "2026-12-24 (documentation only)",
+  "source_note": "From its own documentation; nothing installed or tested.",
+  "is_baseline": false,
+  "is_authors_own": false,
+  "features": {
+    "installs_as": {
+      "value": "Plugin that starts a local server; also a library, CLI and MCP",
+      "mark": "info"
+    },
+    "offline_no_account": {
+      "value": "Partly: no account; AI work uses Claude, your key or local models",
+      "mark": "partial"
+    },
+    "plain_files": {
+      "value": "No: stored in graph, vector and SQL databases",
+      "mark": "no"
+    },
+    "footprint": {
+      "value": "Medium: local Python server with embedded databases",
+      "mark": "info"
+    },
+    "claude_code": {
+      "value": "Yes: hooks save sessions and recall; skills search and forget",
+      "mark": "yes"
+    },
+    "codex": {
+      "value": "Yes: plugin; Codex's hooks feature must be switched on",
+      "mark": "yes"
+    },
+    "claude_chat": {
+      "value": "Partial: named for its MCP server; no chat setup shown",
+      "mark": "partial"
+    },
+    "claude_cowork": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "chatgpt_chat": {
+      "value": "Partial: its changelog names a ChatGPT app; no setup shown",
+      "mark": "partial"
+    },
+    "chatgpt_work": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "os": {
+      "value": "Windows, macOS, Linux",
+      "mark": "info"
+    },
+    "survives_crash": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "survives_compaction": {
+      "value": "Yes: gives its project lessons again after a compaction",
+      "mark": "yes"
+    },
+    "undo_delete": {
+      "value": "Delete one item, session or dataset; no undo documented",
+      "mark": "partial"
+    },
+    "outdated_memory": {
+      "value": "Partial: AI flags clashing facts and shows you the conflict",
+      "mark": "partial"
+    },
+    "service_failure": {
+      "value": "Captures wait in a queue until the server is back",
+      "mark": "partial"
+    },
+    "uninstall": {
+      "value": "Plugin removal commands given; stored memories not discussed",
+      "mark": "partial"
+    },
+    "benchmark": {
+      "value": "62.7% (range 53.1 to 71.4)",
+      "mark": "info"
+    },
+    "license_cost": {
+      "value": "Apache-2.0; paid hosted version exists",
+      "mark": "info"
+    },
+    "stars": {
+      "value": "34,157 (2026-12-24)",
+      "mark": "info"
+    },
+    "last_release": {
+      "value": "v1.6.19 (2026-12-24)",
+      "mark": "info"
+    }
+  }
+}

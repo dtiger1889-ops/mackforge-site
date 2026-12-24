@@ -1,0 +1,96 @@
+{
+  "name": "Long-Term Memory Structure (ltms)",
+  "url": "https://github.com/long-term-memory-structure/long-term-memory-structure",
+  "category": "memory tool",
+  "description": "A command-line tool that indexes and searches the session logs Claude Code already keeps, across compactions, and can copy them somewhere safe before Claude Code's 30-day clean-up.",
+  "checked_on": "2026-12-24 (documentation only)",
+  "source_note": "From its own documentation; nothing installed or tested.",
+  "is_baseline": false,
+  "is_authors_own": false,
+  "features": {
+    "installs_as": {
+      "value": "CLI (npm) plus a skill; optional hook that keeps log copies",
+      "mark": "info"
+    },
+    "offline_no_account": {
+      "value": "Yes once installed: no network, key or account",
+      "mark": "yes"
+    },
+    "plain_files": {
+      "value": "Partial: reads Claude Code's own text logs, not notes to edit",
+      "mark": "partial"
+    },
+    "footprint": {
+      "value": "Tiny: one Node.js command, no service or database",
+      "mark": "info"
+    },
+    "claude_code": {
+      "value": "Yes, built for it: a skill teaches Claude to search old sessions",
+      "mark": "yes"
+    },
+    "codex": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "claude_chat": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "claude_cowork": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "chatgpt_chat": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "chatgpt_work": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "os": {
+      "value": "Windows, macOS, Linux",
+      "mark": "info"
+    },
+    "survives_crash": {
+      "value": "Yes: a copy cut off midway is recovered by the next run",
+      "mark": "yes"
+    },
+    "survives_compaction": {
+      "value": "Yes, its main job: finds what compaction left out",
+      "mark": "yes"
+    },
+    "undo_delete": {
+      "value": "Older versions of copied logs are kept; no undo command",
+      "mark": "partial"
+    },
+    "outdated_memory": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "service_failure": {
+      "value": "No background service; runs per command",
+      "mark": "n/a"
+    },
+    "uninstall": {
+      "value": "Not in its docs (checked 2026-12-24)",
+      "mark": "undocumented"
+    },
+    "benchmark": {
+      "value": "Not in this test",
+      "mark": "n/a"
+    },
+    "license_cost": {
+      "value": "MIT; no paid tier mentioned",
+      "mark": "info"
+    },
+    "stars": {
+      "value": "5 (2026-12-24)",
+      "mark": "info"
+    },
+    "last_release": {
+      "value": "v0.3.2 (2026-12-14)",
+      "mark": "info"
+    }
+  }
+}
